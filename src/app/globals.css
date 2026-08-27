@@ -2,25 +2,40 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1e2430;
+
+  --color-navy-950: #0b1330;
+  --color-navy-900: #101b42;
+  --color-navy-800: #17275c;
+  --color-navy-700: #223278;
+
+  --color-purple-600: #7c3aed;
+  --color-purple-500: #9061f9;
+  --color-purple-100: #f1ebfe;
+
+  --color-surface: #f7f8fc;
+  --color-border: #e6e8f0;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-vazirmatn);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-brand-navy-950: var(--color-navy-950);
+  --color-brand-navy-900: var(--color-navy-900);
+  --color-brand-navy-800: var(--color-navy-800);
+  --color-brand-navy-700: var(--color-navy-700);
+
+  --color-brand-purple-600: var(--color-purple-600);
+  --color-brand-purple-500: var(--color-purple-500);
+  --color-brand-purple-100: var(--color-purple-100);
+
+  --color-brand-surface: var(--color-surface);
+  --color-brand-border: var(--color-border);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }

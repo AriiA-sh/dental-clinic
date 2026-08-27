@@ -1,0 +1,69 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Pencil, Trash2 } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+
+type Post = { id: string; slug: string; title: string; category: string };
+
+export default function BlogAdminList({ posts }: { posts: Post[] }) {
+  const router = useRouter();
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  const handleDelete = async (id: string, title: string) => {
+    const confirmed = window.confirm(
+      `آیا از حذف «${title}» مطمئن هستید؟ این عمل قابل بازگشت نیست.`
+    );
+    if (!confirmed) return;
+
+    setDeletingId(id);
+    const supabase = createClient();
+    await supabase.from("blog_posts").delete().eq("id", id);
+    setDeletingId(null);
+    router.refresh();
+  };
+
+  if (posts.length === 0) {
+    return (
+      <p className="rounded-2xl border border-brand-border bg-white p-8 text-center text-brand-navy-700">
+        هنوز هیچ مقاله‌ای ثبت نشده است.
+      </p>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-3">
+      {posts.map((post) => (
+        <div
+          key={post.id}
+          className="flex items-center justify-between gap-4 rounded-2xl border border-brand-border bg-white p-5"
+        >
+          <div>
+            <h3 className="font-bold text-brand-navy-900">{post.title}</h3>
+            <p className="text-sm text-brand-navy-700">{post.category}</p>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <Link
+              href={`/admin/blog/${post.id}/edit`}
+              className="flex size-9 items-center justify-center rounded-lg border border-brand-border text-brand-navy-700 transition hover:border-brand-purple-500 hover:text-brand-purple-600"
+              aria-label="ویرایش"
+            >
+              <Pencil size={16} />
+            </Link>
+            <button
+              onClick={() => handleDelete(post.id, post.title)}
+              disabled={deletingId === post.id}
+              className="flex size-9 items-center justify-center rounded-lg border border-brand-border text-brand-navy-700 transition hover:border-red-400 hover:text-red-500 disabled:opacity-40"
+              aria-label="حذف"
+            >
+              <Trash2 size={16} />
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
