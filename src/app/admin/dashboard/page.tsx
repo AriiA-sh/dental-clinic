@@ -6,7 +6,8 @@ import {
   MessageSquare,
   Newspaper,
   HelpCircle,
-  ArrowLeft,
+  Images,
+  ArrowRight,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 
@@ -17,15 +18,20 @@ export default async function AdminDashboardPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const [bookings, services, dentists, posts, faqs, reviewsCount, pendingReviews] = await Promise.all([
-    supabase.from("bookings").select("id", { count: "exact", head: true }),
-    supabase.from("services").select("id", { count: "exact", head: true }),
-    supabase.from("dentists").select("id", { count: "exact", head: true }),
-    supabase.from("blog_posts").select("id", { count: "exact", head: true }),
-    supabase.from("faqs").select("id", { count: "exact", head: true }),
-    supabase.from("reviews").select("id", { count: "exact", head: true }),
-    supabase.from("reviews").select("id", { count: "exact", head: true }).eq("is_approved", false),
-  ]);
+  const [bookings, services, dentists, posts, faqs, reviewsCount, pendingReviews, gallery] =
+    await Promise.all([
+      supabase.from("bookings").select("id", { count: "exact", head: true }),
+      supabase.from("services").select("id", { count: "exact", head: true }),
+      supabase.from("dentists").select("id", { count: "exact", head: true }),
+      supabase.from("blog_posts").select("id", { count: "exact", head: true }),
+      supabase.from("faqs").select("id", { count: "exact", head: true }),
+      supabase.from("reviews").select("id", { count: "exact", head: true }),
+      supabase
+        .from("reviews")
+        .select("id", { count: "exact", head: true })
+        .eq("is_approved", false),
+      supabase.from("gallery_items").select("id", { count: "exact", head: true }),
+    ]);
 
   const pendingCount = await supabase
     .from("bookings")
@@ -35,39 +41,45 @@ export default async function AdminDashboardPage() {
   const cards = [
     {
       href: "/admin/bookings",
-      label: "درخواست‌های نوبت",
+      label: "Appointment requests",
       count: bookings.count ?? 0,
-      note: `${pendingCount.count ?? 0} در انتظار بررسی`,
+      note: `${pendingCount.count ?? 0} awaiting review`,
       icon: CalendarCheck,
     },
     {
       href: "/admin/reviews",
-      label: "نظرات بیماران",
+      label: "Patient reviews",
       count: reviewsCount.count ?? 0,
-      note: `${pendingReviews.count ?? 0} در انتظار تایید`,
+      note: `${pendingReviews.count ?? 0} awaiting approval`,
       icon: MessageSquare,
     },
     {
       href: "/admin/services",
-      label: "خدمات",
+      label: "Services",
       count: services.count ?? 0,
       icon: Stethoscope,
     },
     {
       href: "/admin/dentists",
-      label: "دندان‌پزشکان",
+      label: "Dentists",
       count: dentists.count ?? 0,
       icon: Users,
     },
     {
+      href: "/admin/gallery",
+      label: "Smile gallery",
+      count: gallery.count ?? 0,
+      icon: Images,
+    },
+    {
       href: "/admin/blog",
-      label: "مجله سلامت",
+      label: "Health blog",
       count: posts.count ?? 0,
       icon: Newspaper,
     },
     {
       href: "/admin/faqs",
-      label: "سوالات متداول",
+      label: "Frequently asked questions",
       count: faqs.count ?? 0,
       icon: HelpCircle,
     },
@@ -75,12 +87,8 @@ export default async function AdminDashboardPage() {
 
   return (
     <div className="p-6 md:p-10">
-      <h1 className="mb-2 text-2xl font-bold text-brand-navy-900">
-        خوش آمدید
-      </h1>
-      <p className="mb-8 text-brand-navy-700">
-       {user?.email}
-      </p>
+      <h1 className="mb-2 text-2xl font-bold text-brand-navy-900">Welcome</h1>
+      <p className="mb-8 text-brand-navy-700">{user?.email}</p>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {cards.map((card) => (
@@ -93,9 +101,9 @@ export default async function AdminDashboardPage() {
               <div className="flex size-11 items-center justify-center rounded-xl bg-brand-purple-100 text-brand-purple-600">
                 <card.icon size={22} />
               </div>
-              <ArrowLeft
+              <ArrowRight
                 size={18}
-                className="text-brand-navy-400 transition group-hover:-translate-x-1 group-hover:text-brand-purple-600"
+                className="text-brand-navy-400 transition group-hover:translate-x-1 group-hover:text-brand-purple-600"
               />
             </div>
             <div>

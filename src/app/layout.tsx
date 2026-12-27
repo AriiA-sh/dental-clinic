@@ -1,38 +1,61 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Inter } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import SiteChrome from "@/components/SiteChrome";
+import { siteDescription, siteName, siteUrl } from "@/lib/site";
 
-const vazirmatn = localFont({
-  src: [
-    { path: "../font/vazir.woff2", weight: "400", style: "normal" },
-    { path: "../font/vazir-bold.woff2", weight: "700", style: "normal" },
-  ],
-  variable: "--font-vazirmatn",
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-inter",
   display: "swap",
 });
 
+const defaultTitle =
+  "Bright Smile Dental Clinic | Free Consultation & Online Appointments";
+const defaultDescription =
+  "Specialized dental care with modern equipment and an experienced team — book an appointment online, browse treatments and meet our dentists.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  applicationName: siteName,
   title: {
-    default: "کلینیک دندان‌پزشکی | مشاوره رایگان و نوبت‌دهی آنلاین",
+    default: defaultTitle,
     template: "%s",
   },
-  description:
-    "کلینیک دندان‌پزشکی با ارائه خدمات ایمپلنت، ارتودنسی، عصب‌کشی و دندان‌پزشکی اطفال، همراه شما برای یک لبخند سالم. مشاوره اولیه رایگان.",
+  description: siteDescription,
   keywords: [
-    "دندان‌پزشکی",
-    "ایمپلنت دندان",
-    "ارتودنسی",
-    "کلینیک دندان‌پزشکی",
-    "نوبت‌دهی آنلاین دندان‌پزشک",
+    "dentistry",
+    "dental implants",
+    "orthodontics",
+    "dental clinic",
+    "online dentist appointment",
+    "teeth whitening",
+    "pediatric dentistry",
   ],
+  authors: [{ name: "Aria Shabani" }],
+  creator: "Aria Shabani",
   openGraph: {
-    title: "کلینیک دندان‌پزشکی",
-    description:
-      "خدمات تخصصی دندان‌پزشکی با جدیدترین تجهیزات و تیمی مجرب",
-    locale: "fa_IR",
     type: "website",
+    locale: "en_US",
+    url: siteUrl,
+    siteName,
+    title: defaultTitle,
+    description: defaultDescription,
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Bright Smile Dental Clinic — dental clinic website with online booking and admin panel",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: defaultDescription,
+    images: ["/og.png"],
   },
 };
 
@@ -42,12 +65,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fa" dir="rtl" className={`${vazirmatn.variable} h-full antialiased`}>
-        <body className="flex min-h-full flex-col font-sans">
-          <Header />
-          <div className="flex-1">{children}</div>
-          <Footer />
-        </body>
+    <html lang="en" dir="ltr" className={`${inter.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col font-sans">
+        <SiteChrome>{children}</SiteChrome>
+      </body>
     </html>
   );
 }

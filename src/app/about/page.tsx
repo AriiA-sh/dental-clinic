@@ -1,22 +1,24 @@
 import { Target, Sparkles, Stethoscope } from "lucide-react";
 
 export const metadata = {
-  title: "درباره ما | کلینیک دندان‌پزشکی",
+  title: "About Us | Bright Smile Dental Clinic",
+  description:
+    "Learn about Bright Smile Dental Clinic's mission, modern facilities and areas of expertise.",
 };
 
 const specialties = [
-  "ایمپلنت و جراحی فک و صورت",
-  "ارتودنسی ثابت و نامرئی",
-  "دندان‌پزشکی ترمیمی و زیبایی",
-  "دندان‌پزشکی کودکان",
-  "لابراتوار داخلی و پروتزهای دیجیتال",
+  "Dental implants & oral and maxillofacial surgery",
+  "Fixed braces & invisible aligners",
+  "Restorative & cosmetic dentistry",
+  "Pediatric dentistry",
+  "In-house lab & digital prosthetics",
 ];
 
 const facilities = [
-  "دستگاه رادیوگرافی دیجیتال با تشعشع پایین",
-  "لابراتوار داخلی مجهز به اسکن دیجیتال",
-  "اتاق‌های درمان مجزا و استریل",
-  "سیستم نوبت‌دهی و پیگیری هوشمند",
+  "Low-radiation digital X-ray imaging",
+  "In-house lab with digital scanning",
+  "Separate, sterilized treatment rooms",
+  "Smart scheduling & follow-up system",
 ];
 
 export default function AboutPage() {
@@ -24,37 +26,36 @@ export default function AboutPage() {
     <div className="mx-auto max-w-3xl px-4 py-16">
       <div className="mb-12 text-center">
         <h1 className="text-3xl font-bold text-brand-navy-900">
-          درباره کلینیک دندان‌پزشکی
+          About Bright Smile Dental Clinic
         </h1>
         <p className="mt-3 text-brand-navy-700">
-          داستان ما، ماموریت ما و آنچه ما را متفاوت می‌کند
+          Our story, our mission and what sets us apart
         </p>
       </div>
 
-      {/* تاریخچه و ماموریت */}
+      {/* History and mission */}
       <section className="mb-14">
         <div className="mb-4 flex items-center gap-2">
           <Target size={22} className="text-brand-purple-600" />
           <h2 className="text-xl font-bold text-brand-navy-900">
-            تاریخچه و مأموریت
+            Our history & mission
           </h2>
         </div>
         <p className="leading-9 text-brand-navy-800">
-          کلینیک ما با هدف ارائه خدمات دندان‌پزشکی باکیفیت و در دسترس، در کنار
-          محیطی آرام و بدون استرس برای بیماران تاسیس شده است. طی سال‌های
-          فعالیت، تلاش کرده‌ایم با به‌روزرسانی مداوم دانش و تجهیزات، تجربه‌ای
-          فراتر از یک ویزیت معمولی دندان‌پزشکی برای بیماران خود فراهم کنیم.
-          ماموریت ما، حفظ سلامت و اعتماد به نفس بیماران از طریق لبخندی سالم
-          است.
+          Our clinic was founded to make high-quality, accessible dental care
+          available in a calm, stress-free environment. Over the years, we have
+          kept our knowledge and technology up to date so that every visit feels
+          like more than a routine dental appointment. Our mission is to protect
+          our patients&apos; health and confidence through a healthy smile.
         </p>
       </section>
 
-      {/* تجهیزات و امکانات */}
+      {/* Equipment and facilities */}
       <section className="mb-14">
         <div className="mb-4 flex items-center gap-2">
           <Sparkles size={22} className="text-brand-purple-600" />
           <h2 className="text-xl font-bold text-brand-navy-900">
-            تجهیزات و امکانات
+            Equipment & facilities
           </h2>
         </div>
         <ul className="flex flex-col gap-3">
@@ -70,12 +71,12 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      {/* زمینه‌های تخصصی */}
+      {/* Areas of expertise */}
       <section>
         <div className="mb-4 flex items-center gap-2">
           <Stethoscope size={22} className="text-brand-purple-600" />
           <h2 className="text-xl font-bold text-brand-navy-900">
-            زمینه‌های تخصصی
+            Areas of expertise
           </h2>
         </div>
         <div className="flex flex-wrap gap-2">

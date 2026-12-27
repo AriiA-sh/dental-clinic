@@ -20,7 +20,7 @@ export default function LogoutButton() {
       className="flex items-center gap-2 rounded-full border border-brand-border px-4 py-2 text-sm font-medium text-brand-navy-700 transition hover:border-red-300 hover:bg-red-50 hover:text-red-600"
     >
       <LogOut size={16} />
-      خروج
+      Sign out
     </button>
   );
 }

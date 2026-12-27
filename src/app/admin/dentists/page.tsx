@@ -14,14 +14,14 @@ export default async function AdminDentistsPage() {
     <div className="p-6 md:p-10">
       <div className="mb-6 flex items-center justify-between">
         <h1 className="text-2xl font-bold text-brand-navy-900">
-          مدیریت دندان‌پزشکان
+          Manage dentists
         </h1>
         <Link
           href="/admin/dentists/new"
           className="flex items-center gap-2 rounded-full bg-brand-purple-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-navy-900"
         >
           <Plus size={18} />
-          افزودن دندان‌پزشک
+          Add dentist
         </Link>
       </div>
 

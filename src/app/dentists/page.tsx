@@ -1,30 +1,30 @@
-import { createClient } from "@/lib/supabase/server";
+export const revalidate = 60;
+
+import { getDentists } from "@/lib/content";
 import DentistCard from "@/components/DentistCard";
 
 export const metadata = {
-  title: "دندان‌پزشکان | کلینیک دندان‌پزشکی",
+  title: "Our Dentists | Bright Smile Dental Clinic",
+  description:
+    "Meet the experienced dental specialists at Bright Smile Dental Clinic.",
 };
 
 export default async function DentistsPage() {
-  const supabase = await createClient();
-  const { data: dentists } = await supabase
-    .from("dentists")
-    .select("*")
-    .order("created_at", { ascending: true });
+  const dentists = await getDentists();
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-16">
       <div className="mb-12 text-center">
         <h1 className="text-3xl font-bold text-brand-navy-900">
-          تیم دندان‌پزشکان ما
+          Meet our dental team
         </h1>
         <p className="mt-3 text-brand-navy-700">
-          متخصصانی مجرب، در کنار شما در هر مرحله از درمان
+          Experienced specialists by your side at every step of treatment
         </p>
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {(dentists ?? []).map((dentist) => (
+        {dentists.map((dentist) => (
           <DentistCard key={dentist.slug} dentist={dentist} />
         ))}
       </div>

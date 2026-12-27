@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Upload, X, Loader2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -21,12 +22,12 @@ export default function ImageUploader({
     if (!file) return;
 
     if (!file.type.startsWith("image/")) {
-      setError("فقط فایل تصویری مجاز است.");
+      setError("Only image files are allowed.");
       return;
     }
 
     if (file.size > 3 * 1024 * 1024) {
-      setError("حجم عکس نباید بیشتر از ۳ مگابایت باشد.");
+      setError("The image must be no larger than 3 MB.");
       return;
     }
 
@@ -42,7 +43,7 @@ export default function ImageUploader({
       .upload(fileName, file);
 
     if (uploadError) {
-      setError("خطا در آپلود: " + uploadError.message);
+      setError("Upload error: " + uploadError.message);
       setUploading(false);
       return;
     }
@@ -56,15 +57,19 @@ export default function ImageUploader({
     <div>
       {value ? (
         <div className="relative inline-block">
-          <img
+          <Image
             src={value}
-            alt="پیش‌نمایش"
+            alt="Preview"
+            width={128}
+            height={128}
+            unoptimized
             className="size-32 rounded-2xl border border-brand-border object-cover"
           />
           <button
             type="button"
             onClick={() => onChange("")}
             className="absolute -left-2 -top-2 flex size-7 items-center justify-center rounded-full bg-red-500 text-white shadow-sm hover:bg-red-600"
+            aria-label="Remove image"
           >
             <X size={14} />
           </button>
@@ -76,7 +81,7 @@ export default function ImageUploader({
           ) : (
             <>
               <Upload size={22} />
-              <span className="text-xs">آپلود عکس</span>
+              <span className="text-xs">Upload image</span>
             </>
           )}
           <input

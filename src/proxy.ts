@@ -1,7 +1,17 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { isAdminEmail, isSupabaseConfigured } from "@/lib/supabase/status";
 
 export async function proxy(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+  const isLoginPage = pathname === "/admin/login";
+  const isAdminRoot = pathname === "/admin";
+
+  if (!isSupabaseConfigured()) {
+    if (isLoginPage) return NextResponse.next();
+    return NextResponse.redirect(new URL("/admin/login", request.url));
+  }
+
   let response = NextResponse.next({
     request,
   });
@@ -27,15 +37,40 @@ export async function proxy(request: NextRequest) {
     }
   );
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const hasAuthCookie = request.cookies
+    .getAll()
+    .some(
+      ({ name }) =>
+        name.startsWith("sb-") && name.endsWith("-auth-token")
+    );
 
-  const isAdminRoute = request.nextUrl.pathname.startsWith("/admin");
-  const isLoginPage = request.nextUrl.pathname === "/admin/login";
+  let user = null;
+  if (hasAuthCookie) {
+    try {
+      const { data } = await supabase.auth.getUser();
+      user = data.user;
+    } catch {
+      user = null;
+    }
+  }
 
-  if (isAdminRoute && !isLoginPage && !user) {
-    return NextResponse.redirect(new URL("/admin/login", request.url));
+  const isAllowed = Boolean(user && isAdminEmail(user.email));
+
+  if (isLoginPage) {
+    if (isAllowed) {
+      return NextResponse.redirect(new URL("/admin/dashboard", request.url));
+    }
+    return response;
+  }
+
+  if (!isAllowed) {
+    const loginUrl = new URL("/admin/login", request.url);
+    if (user) loginUrl.searchParams.set("error", "forbidden");
+    return NextResponse.redirect(loginUrl);
+  }
+
+  if (isAdminRoot) {
+    return NextResponse.redirect(new URL("/admin/dashboard", request.url));
   }
 
   return response;

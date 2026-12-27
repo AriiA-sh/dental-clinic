@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ImageOff } from "lucide-react";
+import { ArrowRight, ImageOff } from "lucide-react";
 
 type ServiceCardProps = {
   slug: string;
@@ -23,9 +23,10 @@ export default function ServiceCard({
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-brand-purple-100">
         {hasImage ? (
           <Image
-            src={`/images/services/${slug}.jpg`}
+            src={`/images/services/${slug}.webp`}
             alt={title}
             fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
             className="object-cover transition duration-300 group-hover:scale-105"
           />
         ) : (
@@ -36,16 +37,13 @@ export default function ServiceCard({
       </div>
 
       <div className="flex flex-1 flex-col gap-2 p-5">
-        <h3 className="font-bold text-brand-navy-900">{title}</h3>
-        <p className="text-sm leading-7 text-brand-navy-700">
-          {description}
-        </p>
+        <h2 className="font-bold text-brand-navy-900 group-hover:text-brand-purple-600">
+          {title}
+        </h2>
+        <p className="text-sm leading-7 text-brand-navy-700">{description}</p>
         <span className="mt-auto flex items-center gap-1 pt-2 text-sm font-medium text-brand-purple-600">
-          بیشتر بدانید
-          <ArrowLeft
-            size={16}
-            className="transition group-hover:-translate-x-1"
-          />
+          Learn more
+          <ArrowRight size={14} />
         </span>
       </div>
     </Link>

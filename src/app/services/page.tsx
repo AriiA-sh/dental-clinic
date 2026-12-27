@@ -1,8 +1,12 @@
-import { createClient } from "@/lib/supabase/server";
+export const revalidate = 60;
+
+import { getServices } from "@/lib/content";
 import ServiceCard from "@/components/ServiceCard";
 
 export const metadata = {
-  title: "خدمات | کلینیک دندان‌پزشکی",
+  title: "Services | Bright Smile Dental Clinic",
+  description:
+    "Explore the dental treatments offered at Bright Smile Dental Clinic, from implants and orthodontics to whitening and pediatric care.",
 };
 
 const servicesWithImages = new Set([
@@ -15,25 +19,22 @@ const servicesWithImages = new Set([
 ]);
 
 export default async function ServicesPage() {
-  const supabase = await createClient();
-  const { data: services } = await supabase
-    .from("services")
-    .select("slug, title, short_description")
-    .order("created_at", { ascending: true });
+  const services = await getServices();
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-16">
       <div className="mb-12 text-center">
         <h1 className="text-3xl font-bold text-brand-navy-900">
-          خدمات تخصصی ما
+          Our specialized services
         </h1>
         <p className="mt-3 text-brand-navy-700">
-          فهرست کامل خدمات کلینیک، برای انتخاب آگاهانه‌تر
+          The full range of treatments we offer, so you can choose with
+          confidence
         </p>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {(services ?? []).map((service) => (
+        {services.map((service) => (
           <ServiceCard
             key={service.slug}
             slug={service.slug}

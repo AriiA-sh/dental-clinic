@@ -23,9 +23,14 @@ export default async function EditBlogPostPage({
   return (
     <div className="p-6 md:p-10">
       <h1 className="mb-6 text-2xl font-bold text-brand-navy-900">
-        ویرایش مقاله
+        Edit post
       </h1>
-      <BlogForm initialData={post} />
+      <BlogForm
+        initialData={{
+          ...post,
+          read_time: Number(post.read_time) || 4,
+        }}
+      />
     </div>
   );
 }

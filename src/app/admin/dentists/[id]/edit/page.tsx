@@ -23,7 +23,7 @@ export default async function EditDentistPage({
   return (
     <div className="p-6 md:p-10">
       <h1 className="mb-6 text-2xl font-bold text-brand-navy-900">
-        ویرایش دندان‌پزشک
+        Edit dentist
       </h1>
       <DentistForm initialData={dentist} />
     </div>

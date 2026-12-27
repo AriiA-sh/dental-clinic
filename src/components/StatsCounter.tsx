@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView, animate } from "framer-motion";
 
 const stats = [
-  { value: 12000, suffix: "+", label: "بیمار راضی" },
-  { value: 15, suffix: "", label: "سال سابقه" },
-  { value: 8, suffix: "", label: "متخصص مجرب" },
-  { value: 98, suffix: "%", label: "رضایت بیماران" },
+  { value: 12000, suffix: "+", label: "Happy patients" },
+  { value: 15, suffix: "", label: "Years of experience" },
+  { value: 8, suffix: "", label: "Expert specialists" },
+  { value: 98, suffix: "%", label: "Patient satisfaction" },
 ];
 
 function Counter({ value, suffix }: { value: number; suffix: string }) {
@@ -27,7 +27,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
   return (
     <span ref={ref} className="text-4xl font-bold text-white sm:text-5xl">
-      {display.toLocaleString("fa-IR")}
+      {display.toLocaleString("en-US")}
       {suffix}
     </span>
   );

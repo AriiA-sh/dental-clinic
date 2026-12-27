@@ -14,14 +14,14 @@ export default async function AdminBlogPage() {
     <div className="p-6 md:p-10">
       <div className="mb-6 flex items-center justify-between">
         <h1 className="text-2xl font-bold text-brand-navy-900">
-          مدیریت مجله سلامت
+          Manage health blog
         </h1>
         <Link
           href="/admin/blog/new"
           className="flex items-center gap-2 rounded-full bg-brand-purple-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-navy-900"
         >
           <Plus size={18} />
-          افزودن مقاله
+          Add post
         </Link>
       </div>
 

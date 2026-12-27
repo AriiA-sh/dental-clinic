@@ -1,8 +1,8 @@
 import { Phone, MapPin, Clock,  MessageCircle,  Send } from "lucide-react";
 
 const socialLinks = [
-  { name: "اینستاگرام", href: "https://instagram.com/dentalclinic", icon: MessageCircle },
-  { name: "تلگرام", href: "https://t.me/dentalclinic", icon: Send },
+  { name: "Instagram", href: "https://instagram.com/dentalclinic", icon: MessageCircle },
+  { name: "Telegram", href: "https://t.me/dentalclinic", icon: Send },
 ];
 
 export default function ContactInfo() {
@@ -11,12 +11,12 @@ export default function ContactInfo() {
       <div className="flex items-start gap-3">
         <Phone size={20} className="mt-0.5 shrink-0 text-brand-purple-600" />
         <div>
-          <div className="text-sm text-brand-navy-700">تماس تلفنی</div>
+          <div className="text-sm text-brand-navy-700">Phone</div>
           <a
-            href="tel:+982100000000"
+            href="tel:+442071234567"
             className="font-bold text-brand-navy-900 hover:text-brand-purple-600"
           >
-            ۰۲۱-۰۰۰۰۰۰۰۰
+            +44 20 7123 4567
           </a>
         </div>
       </div>
@@ -24,17 +24,17 @@ export default function ContactInfo() {
       <div className="flex items-start gap-3">
         <MapPin size={20} className="mt-0.5 shrink-0 text-brand-purple-600" />
         <div>
-          <div className="text-sm text-brand-navy-700">آدرس</div>
+          <div className="text-sm text-brand-navy-700">Address</div>
           <p className="font-medium text-brand-navy-900">
-            تهران، خیابان نمونه، پلاک ۰۰
+            12 Harley Street, London
           </p>
           <a
-            href="https://www.google.com/maps/dir/?api=1&destination=تهران خیابان نمونه پلاک ۰۰"
+            href="https://www.google.com/maps/dir/?api=1&destination=12+Harley+Street,+London"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-1 inline-block text-sm font-medium text-brand-purple-600 hover:underline"
           >
-            مسیریابی در گوگل مپ
+            Get directions on Google Maps
           </a>
         </div>
       </div>
@@ -42,15 +42,15 @@ export default function ContactInfo() {
       <div className="flex items-start gap-3">
         <Clock size={20} className="mt-0.5 shrink-0 text-brand-purple-600" />
         <div>
-          <div className="text-sm text-brand-navy-700">ساعات کاری</div>
+          <div className="text-sm text-brand-navy-700">Opening hours</div>
           <p className="font-medium text-brand-navy-900">
-            شنبه تا پنج‌شنبه، ۹ صبح تا ۸ شب
+            Monday to Saturday, 9 AM to 8 PM
           </p>
         </div>
       </div>
 
       <div className="border-t border-brand-border pt-6">
-        <div className="mb-3 text-sm text-brand-navy-700">شبکه‌های اجتماعی</div>
+        <div className="mb-3 text-sm text-brand-navy-700">Social media</div>
         <div className="flex gap-3">
           {socialLinks.map((social) => (
             <a

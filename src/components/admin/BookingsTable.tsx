@@ -15,9 +15,9 @@ type Booking = {
 };
 
 const statusOptions = [
-  { value: "pending", label: "در انتظار بررسی", color: "bg-amber-100 text-amber-700" },
-  { value: "contacted", label: "تماس گرفته شد", color: "bg-blue-100 text-blue-700" },
-  { value: "confirmed", label: "نهایی شد", color: "bg-green-100 text-green-700" },
+  { value: "pending", label: "Pending review", color: "bg-amber-100 text-amber-700" },
+  { value: "contacted", label: "Contacted", color: "bg-blue-100 text-blue-700" },
+  { value: "confirmed", label: "Confirmed", color: "bg-green-100 text-green-700" },
 ];
 
 export default function BookingsTable({
@@ -27,11 +27,24 @@ export default function BookingsTable({
 }) {
   const [bookings, setBookings] = useState(initialBookings);
 
-  const updateStatus = async (id: string, newStatus: string) => {
+const updateStatus = async (id: string, newStatus: string) => {
+    // 1. Update the table state
     setBookings((prev) =>
       prev.map((b) => (b.id === id ? { ...b, status: newStatus } : b))
     );
 
+    // 2. Find the changed booking and send its full data to the notification bell
+    const currentBooking = bookings.find((b) => b.id === id);
+    if (typeof window !== "undefined" && currentBooking) {
+      const updatedItem = { ...currentBooking, status: newStatus };
+      window.dispatchEvent(
+        new CustomEvent("booking-status-changed", {
+          detail: updatedItem,
+        })
+      );
+    }
+
+    // 3. Save to the database
     const supabase = createClient();
     await supabase.from("bookings").update({ status: newStatus }).eq("id", id);
   };
@@ -39,7 +52,7 @@ export default function BookingsTable({
   if (bookings.length === 0) {
     return (
       <p className="rounded-2xl border border-brand-border bg-white p-8 text-center text-brand-navy-700">
-        هنوز درخواست نوبتی ثبت نشده است.
+        No appointment requests have been submitted yet.
       </p>
     );
   }
@@ -76,7 +89,7 @@ export default function BookingsTable({
                   <Phone size={14} />
                   {booking.phone}
                 </a>
-                <span>خدمت: {booking.service_slug}</span>
+                <span>Service: {booking.service_slug}</span>
                 {booking.preferred_time && (
                   <span className="flex items-center gap-1.5">
                     <Clock size={14} />

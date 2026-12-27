@@ -1,25 +1,69 @@
-export type GalleryItem = {
+export type GallerySeedItem = {
   id: string;
   title: string;
   serviceSlug: string;
   serviceLabel: string;
+  beforeImageUrl: string;
+  afterImageUrl: string;
 };
 
-export const galleryItems: GalleryItem[] = [
-  { id: "g1", title: "ایمپلنت دندان قدامی", serviceSlug: "implant", serviceLabel: "ایمپلنت دندان" },
-  { id: "g2", title: "ایمپلنت چند واحدی", serviceSlug: "implant", serviceLabel: "ایمپلنت دندان" },
-  { id: "g3", title: "اصلاح ردیف دندان‌ها", serviceSlug: "orthodontics", serviceLabel: "ارتودنسی" },
-  { id: "g4", title: "ارتودنسی نامرئی", serviceSlug: "orthodontics", serviceLabel: "ارتودنسی" },
-  { id: "g5", title: "لمینت دندان‌های جلو", serviceSlug: "veneer", serviceLabel: "لمینت دندان" },
-  { id: "g6", title: "سفید کردن دندان", serviceSlug: "whitening", serviceLabel: "بلیچینگ دندان" },
-  { id: "g7", title: "ترمیم کامپوزیت", serviceSlug: "composite", serviceLabel: "کامپوزیت دندان" },
+export const galleryItems: GallerySeedItem[] = [
+  {
+    id: "g1",
+    title: "Correcting the shape of the front teeth",
+    serviceSlug: "veneer",
+    serviceLabel: "Dental veneers",
+    beforeImageUrl: "/images/gallery/front-teeth-before.webp",
+    afterImageUrl: "/images/gallery/front-teeth-after.webp",
+  },
+  {
+    id: "g2",
+    title: "Orthodontic treatment for severe crowding",
+    serviceSlug: "orthodontics",
+    serviceLabel: "Orthodontics",
+    beforeImageUrl: "/images/gallery/crowding-before.webp",
+    afterImageUrl: "/images/gallery/crowding-after.webp",
+  },
+  {
+    id: "g3",
+    title: "Complete smile makeover",
+    serviceSlug: "composite",
+    serviceLabel: "Dental composite",
+    beforeImageUrl: "/images/gallery/makeover-before.webp",
+    afterImageUrl: "/images/gallery/makeover-after.webp",
+  },
+  {
+    id: "g4",
+    title: "Professional teeth whitening",
+    serviceSlug: "whitening",
+    serviceLabel: "Teeth whitening",
+    beforeImageUrl: "/images/gallery/whitening-before.webp",
+    afterImageUrl: "/images/gallery/whitening-after.webp",
+  },
+  {
+    id: "g5",
+    title: "Replacing a missing tooth",
+    serviceSlug: "implant",
+    serviceLabel: "Dental implants",
+    beforeImageUrl: "/images/gallery/missing-tooth-before.webp",
+    afterImageUrl: "/images/gallery/missing-tooth-after.webp",
+  },
+  {
+    id: "g6",
+    title: "Treating a child's cavity",
+    serviceSlug: "pediatric",
+    serviceLabel: "Pediatric dentistry",
+    beforeImageUrl: "/images/gallery/cavity-before.webp",
+    afterImageUrl: "/images/gallery/cavity-after.webp",
+  },
 ];
 
 export const galleryFilters = [
-  { slug: "all", label: "همه" },
-  { slug: "implant", label: "ایمپلنت دندان" },
-  { slug: "orthodontics", label: "ارتودنسی" },
-  { slug: "veneer", label: "لمینت دندان" },
-  { slug: "whitening", label: "بلیچینگ دندان" },
-  { slug: "composite", label: "کامپوزیت دندان" },
+  { slug: "all", label: "All" },
+  { slug: "implant", label: "Dental implants" },
+  { slug: "orthodontics", label: "Orthodontics" },
+  { slug: "veneer", label: "Dental veneers" },
+  { slug: "whitening", label: "Teeth whitening" },
+  { slug: "composite", label: "Dental composite" },
+  { slug: "pediatric", label: "Pediatric dentistry" },
 ];

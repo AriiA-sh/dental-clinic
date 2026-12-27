@@ -7,7 +7,7 @@ type BlogPost = {
   excerpt: string;
   content: string[];
   category: string;
-  read_time: string;
+  read_time: number;
   published_at: string;
 };
 
@@ -36,7 +36,7 @@ export default function BlogCard({ post }: { post: BlogPost }) {
 
         <div className="mt-auto flex items-center gap-1.5 pt-3 text-xs text-brand-navy-700">
           <Clock size={14} />
-          {post.read_time} مطالعه
+          {post.read_time} min read
         </div>
       </div>
     </Link>

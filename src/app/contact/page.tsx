@@ -2,7 +2,9 @@ import ContactInfo from "@/components/ContactInfo";
 import LocationMap from "@/components/LocationMap";
 
 export const metadata = {
-  title: "تماس با ما | کلینیک دندان‌پزشکی",
+  title: "Contact Us | Bright Smile Dental Clinic",
+  description:
+    "Get in touch with Bright Smile Dental Clinic — address, phone number, WhatsApp and opening hours.",
 };
 
 export default function ContactPage() {
@@ -10,10 +12,10 @@ export default function ContactPage() {
     <div className="mx-auto max-w-5xl px-4 py-16">
       <div className="mb-12 text-center">
         <h1 className="text-3xl font-bold text-brand-navy-900">
-          تماس با ما
+          Contact us
         </h1>
         <p className="mt-3 text-brand-navy-700">
-          همیشه پاسخگوی سوالات و درخواست‌های شما هستیم
+          We are always happy to answer your questions and requests
         </p>
       </div>
 

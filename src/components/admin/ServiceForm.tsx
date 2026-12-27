@@ -69,7 +69,7 @@ export default function ServiceForm({
     setSaving(false);
 
     if (result.error) {
-      setError("خطایی پیش آمد: " + result.error.message);
+      setError("Something went wrong: " + result.error.message);
       return;
     }
 
@@ -79,13 +79,13 @@ export default function ServiceForm({
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-      {/* اطلاعات پایه */}
+      {/* Basic information */}
       <div className="rounded-2xl border border-brand-border bg-white p-6">
-        <h2 className="mb-4 font-bold text-brand-navy-900">اطلاعات پایه</h2>
+        <h2 className="mb-4 font-bold text-brand-navy-900">Basic information</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label className="mb-1.5 block text-sm font-medium text-brand-navy-800">
-              عنوان خدمت
+              Service title
             </label>
             <input
               value={data.title}
@@ -96,7 +96,7 @@ export default function ServiceForm({
           </div>
           <div>
             <label className="mb-1.5 block text-sm font-medium text-brand-navy-800">
-              نامک (slug) — فقط انگلیسی
+              Slug — English only
             </label>
             <input
               value={data.slug}
@@ -111,7 +111,7 @@ export default function ServiceForm({
 
         <div className="mt-4">
           <label className="mb-1.5 block text-sm font-medium text-brand-navy-800">
-            توضیح کوتاه
+            Short description
           </label>
           <input
             value={data.short_description}
@@ -125,7 +125,7 @@ export default function ServiceForm({
 
         <div className="mt-4">
           <label className="mb-1.5 block text-sm font-medium text-brand-navy-800">
-            توضیح کامل
+            Full description
           </label>
           <textarea
             value={data.full_description}
@@ -140,20 +140,20 @@ export default function ServiceForm({
 
         <div className="mt-4">
           <label className="mb-1.5 block text-sm font-medium text-brand-navy-800">
-            مدت‌زمان تقریبی
+            Approximate duration
           </label>
           <input
             value={data.duration}
             onChange={(e) => setData({ ...data, duration: e.target.value })}
-            placeholder="مثلاً: ۳ تا ۶ ماه"
+            placeholder="e.g. 3 to 6 months"
             className="w-full rounded-xl border border-brand-border px-4 py-2.5 text-sm outline-none focus:border-brand-purple-500"
           />
         </div>
       </div>
 
-      {/* مزایا */}
+      {/* Benefits */}
       <div className="rounded-2xl border border-brand-border bg-white p-6">
-        <h2 className="mb-4 font-bold text-brand-navy-900">مزایا</h2>
+        <h2 className="mb-4 font-bold text-brand-navy-900">Benefits</h2>
         <div className="flex flex-col gap-2">
           {data.benefits.map((benefit, i) => (
             <div key={i} className="flex gap-2">
@@ -188,14 +188,14 @@ export default function ServiceForm({
             className="flex items-center gap-1.5 self-start text-sm font-medium text-brand-purple-600 hover:underline"
           >
             <Plus size={16} />
-            افزودن مزیت
+            Add benefit
           </button>
         </div>
       </div>
 
-      {/* مراحل درمان */}
+      {/* Treatment steps */}
       <div className="rounded-2xl border border-brand-border bg-white p-6">
-        <h2 className="mb-4 font-bold text-brand-navy-900">مراحل درمان</h2>
+        <h2 className="mb-4 font-bold text-brand-navy-900">Treatment steps</h2>
         <div className="flex flex-col gap-4">
           {data.steps.map((step, i) => (
             <div
@@ -210,7 +210,7 @@ export default function ServiceForm({
                     updated[i] = { ...updated[i], title: e.target.value };
                     setData({ ...data, steps: updated });
                   }}
-                  placeholder="عنوان مرحله"
+                  placeholder="Step title"
                   className="flex-1 rounded-xl border border-brand-border px-4 py-2.5 text-sm outline-none focus:border-brand-purple-500"
                 />
                 <button
@@ -233,7 +233,7 @@ export default function ServiceForm({
                   updated[i] = { ...updated[i], description: e.target.value };
                   setData({ ...data, steps: updated });
                 }}
-                placeholder="توضیح مرحله"
+                placeholder="Step description"
                 className="w-full rounded-xl border border-brand-border px-4 py-2.5 text-sm outline-none focus:border-brand-purple-500"
               />
             </div>
@@ -249,15 +249,15 @@ export default function ServiceForm({
             className="flex items-center gap-1.5 self-start text-sm font-medium text-brand-purple-600 hover:underline"
           >
             <Plus size={16} />
-            افزودن مرحله
+            Add step
           </button>
         </div>
       </div>
 
-      {/* سوالات متداول */}
+      {/* Service-specific FAQs */}
       <div className="rounded-2xl border border-brand-border bg-white p-6">
         <h2 className="mb-4 font-bold text-brand-navy-900">
-          سوالات متداول اختصاصی
+          Service FAQs
         </h2>
         <div className="flex flex-col gap-4">
           {data.faqs.map((faq, i) => (
@@ -273,7 +273,7 @@ export default function ServiceForm({
                     updated[i] = { ...updated[i], question: e.target.value };
                     setData({ ...data, faqs: updated });
                   }}
-                  placeholder="سوال"
+                  placeholder="Question"
                   className="flex-1 rounded-xl border border-brand-border px-4 py-2.5 text-sm outline-none focus:border-brand-purple-500"
                 />
                 <button
@@ -296,7 +296,7 @@ export default function ServiceForm({
                   updated[i] = { ...updated[i], answer: e.target.value };
                   setData({ ...data, faqs: updated });
                 }}
-                placeholder="پاسخ"
+                placeholder="Answer"
                 className="w-full rounded-xl border border-brand-border px-4 py-2.5 text-sm outline-none focus:border-brand-purple-500"
               />
             </div>
@@ -312,7 +312,7 @@ export default function ServiceForm({
             className="flex items-center gap-1.5 self-start text-sm font-medium text-brand-purple-600 hover:underline"
           >
             <Plus size={16} />
-            افزودن سوال
+            Add question
           </button>
         </div>
       </div>
@@ -324,7 +324,7 @@ export default function ServiceForm({
         disabled={saving}
         className="self-start rounded-full bg-brand-purple-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-brand-navy-900 disabled:opacity-50"
       >
-        {saving ? "در حال ذخیره..." : isEditing ? "ذخیره تغییرات" : "افزودن خدمت"}
+        {saving ? "Saving..." : isEditing ? "Save changes" : "Add service"}
       </button>
     </form>
   );

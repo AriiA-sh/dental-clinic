@@ -1,11 +1,16 @@
+export const revalidate = 60;
+
 import Hero from "@/components/Hero";
 import ServicesOverview from "@/components/ServicesOverview";
 import StatsCounter from "@/components/StatsCounter";
 import Testimonials from "@/components/Testimonials";
 import SubmitReviewForm from "@/components/SubmitReviewForm";
 import FaqPreview from "@/components/FaqPreview";
+import { getFaqs } from "@/lib/content";
 
-export default function Home() {
+export default async function Home() {
+  const faqs = await getFaqs();
+
   return (
     <>
       <Hero />
@@ -17,7 +22,7 @@ export default function Home() {
           <SubmitReviewForm />
         </div>
       </section>
-      <FaqPreview />
+      <FaqPreview faqs={faqs} />
     </>
   );
 }

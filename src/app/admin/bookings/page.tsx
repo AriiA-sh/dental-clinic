@@ -12,7 +12,7 @@ export default async function AdminBookingsPage() {
   return (
     <div className="p-6 md:p-10">
       <h1 className="mb-6 text-2xl font-bold text-brand-navy-900">
-        درخواست‌های نوبت
+        Appointment requests
       </h1>
       <BookingsTable initialBookings={bookings ?? []} />
     </div>

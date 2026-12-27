@@ -5,26 +5,30 @@ import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
   CalendarCheck,
+  MessageSquare,
   Stethoscope,
   Users,
   Newspaper,
   HelpCircle,
+  Images,
 } from "lucide-react";
 
 const navItems = [
-  { href: "/admin/dashboard", label: "داشبورد", icon: LayoutDashboard },
-  { href: "/admin/bookings", label: "درخواست‌های نوبت", icon: CalendarCheck },
-  { href: "/admin/services", label: "خدمات", icon: Stethoscope },
-  { href: "/admin/dentists", label: "دندان‌پزشکان", icon: Users },
-  { href: "/admin/blog", label: "مجله سلامت", icon: Newspaper },
-  { href: "/admin/faqs", label: "سوالات متداول", icon: HelpCircle },
+  { href: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/admin/bookings", label: "Appointment requests", icon: CalendarCheck },
+  { href: "/admin/reviews", label: "Patient reviews", icon: MessageSquare },
+  { href: "/admin/services", label: "Services", icon: Stethoscope },
+  { href: "/admin/dentists", label: "Dentists", icon: Users },
+  { href: "/admin/gallery", label: "Smile gallery", icon: Images },
+  { href: "/admin/blog", label: "Health blog", icon: Newspaper },
+  { href: "/admin/faqs", label: "FAQ", icon: HelpCircle },
 ];
 
 export default function AdminSidebar() {
   const pathname = usePathname();
 
   return (
-    <nav className="flex w-full shrink-0 flex-row gap-1 overflow-x-auto border-b border-brand-border bg-white px-4 py-2 md:h-full md:w-64 md:flex-col md:gap-1 md:overflow-visible md:border-b-0 md:border-l md:p-4">
+    <nav className="flex w-full shrink-0 flex-row gap-1 overflow-x-auto border-b border-brand-border bg-white px-4 py-2 md:h-full md:w-64 md:flex-col md:gap-1 md:overflow-visible md:border-b-0 md:border-r md:p-4">
       {navItems.map((item) => {
         const isActive =
           pathname === item.href || pathname.startsWith(item.href + "/");

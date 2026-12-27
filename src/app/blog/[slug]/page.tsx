@@ -1,13 +1,38 @@
+export const revalidate = 60;
+
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Clock, Calendar } from "lucide-react";
-import { createClient } from "@/lib/supabase/server";
-import { createStaticClient } from "@/lib/supabase/static";
+import { getBlogPostBySlug, getBlogPosts } from "@/lib/content";
 
 export async function generateStaticParams() {
-  const supabase = createStaticClient();
-  const { data: posts } = await supabase.from("blog_posts").select("slug");
-  return (posts ?? []).map((post) => ({ slug: post.slug }));
+  const posts = await getBlogPosts();
+  return posts.map((post) => ({ slug: post.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getBlogPostBySlug(slug);
+
+  if (!post) {
+    return { title: "Article not found | Bright Smile Dental Clinic" };
+  }
+
+  const title = `${post.title} | Bright Smile Dental Clinic`;
+  return {
+    title,
+    description: post.excerpt,
+    openGraph: {
+      title,
+      description: post.excerpt,
+      images: ["/og.png"],
+    },
+  };
 }
 
 export default async function BlogPostPage({
@@ -16,13 +41,7 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const supabase = await createClient();
-
-  const { data: post } = await supabase
-    .from("blog_posts")
-    .select("*")
-    .eq("slug", slug)
-    .single();
+  const post = await getBlogPostBySlug(slug);
 
   if (!post) {
     notFound();
@@ -34,8 +53,8 @@ export default async function BlogPostPage({
         href="/blog"
         className="mb-6 flex items-center gap-1 text-sm text-brand-navy-700 hover:text-brand-purple-600"
       >
-        <ArrowLeft size={16} className="rotate-180" />
-        بازگشت به مجله سلامت
+        <ArrowLeft size={16} />
+        Back to the health blog
       </Link>
 
       <span className="mb-4 inline-block w-fit rounded-full bg-brand-purple-100 px-3 py-1 text-xs font-medium text-brand-purple-600">
@@ -53,12 +72,12 @@ export default async function BlogPostPage({
         </span>
         <span className="flex items-center gap-1.5">
           <Clock size={14} />
-          {post.read_time} مطالعه
+          {post.read_time} min read
         </span>
       </div>
 
       <div className="flex flex-col gap-5">
-        {post.content.map((paragraph: string, i: number) => (
+        {post.content.map((paragraph, i) => (
           <p key={i} className="text-base leading-9 text-brand-navy-800">
             {paragraph}
           </p>
@@ -69,7 +88,7 @@ export default async function BlogPostPage({
         href="/booking"
         className="mt-10 flex w-full items-center justify-center rounded-full bg-brand-purple-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-navy-900"
       >
-        رزرو مشاوره رایگان
+        Book a free consultation
       </Link>
     </article>
   );

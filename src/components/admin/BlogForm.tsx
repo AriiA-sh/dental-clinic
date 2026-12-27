@@ -12,7 +12,7 @@ type BlogFormData = {
   excerpt: string;
   content: string[];
   category: string;
-  read_time: string;
+  read_time: number;
 };
 
 const emptyPost: BlogFormData = {
@@ -21,7 +21,7 @@ const emptyPost: BlogFormData = {
   excerpt: "",
   content: [""],
   category: "",
-  read_time: "",
+  read_time: 4,
 };
 
 export default function BlogForm({
@@ -48,7 +48,7 @@ export default function BlogForm({
       excerpt: data.excerpt,
       content: data.content.filter((p) => p.trim() !== ""),
       category: data.category,
-      read_time: data.read_time,
+      read_time: Number(data.read_time) || 4,
     };
 
     const result = isEditing
@@ -58,7 +58,7 @@ export default function BlogForm({
     setSaving(false);
 
     if (result.error) {
-      setError("خطایی پیش آمد: " + result.error.message);
+      setError("Something went wrong: " + result.error.message);
       return;
     }
 
@@ -69,11 +69,11 @@ export default function BlogForm({
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
       <div className="rounded-2xl border border-brand-border bg-white p-6">
-        <h2 className="mb-4 font-bold text-brand-navy-900">اطلاعات پایه</h2>
+        <h2 className="mb-4 font-bold text-brand-navy-900">Basic information</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label className="mb-1.5 block text-sm font-medium text-brand-navy-800">
-              عنوان مقاله
+              Article title
             </label>
             <input
               value={data.title}
@@ -84,7 +84,7 @@ export default function BlogForm({
           </div>
           <div>
             <label className="mb-1.5 block text-sm font-medium text-brand-navy-800">
-              نامک (slug) — فقط انگلیسی
+              Slug — English only
             </label>
             <input
               value={data.slug}
@@ -97,24 +97,28 @@ export default function BlogForm({
           </div>
           <div>
             <label className="mb-1.5 block text-sm font-medium text-brand-navy-800">
-              دسته‌بندی
+              Category
             </label>
             <input
               value={data.category}
               onChange={(e) => setData({ ...data, category: e.target.value })}
               required
-              placeholder="ایمپلنت"
+              placeholder="Implants"
               className="w-full rounded-xl border border-brand-border px-4 py-2.5 text-sm outline-none focus:border-brand-purple-500"
             />
           </div>
           <div>
             <label className="mb-1.5 block text-sm font-medium text-brand-navy-800">
-              زمان مطالعه
+              Reading time
             </label>
             <input
+              type="number"
+              min={1}
               value={data.read_time}
-              onChange={(e) => setData({ ...data, read_time: e.target.value })}
-              placeholder="۴ دقیقه"
+              onChange={(e) =>
+                setData({ ...data, read_time: Number(e.target.value) || 1 })
+              }
+              placeholder="4"
               className="w-full rounded-xl border border-brand-border px-4 py-2.5 text-sm outline-none focus:border-brand-purple-500"
             />
           </div>
@@ -122,7 +126,7 @@ export default function BlogForm({
 
         <div className="mt-4">
           <label className="mb-1.5 block text-sm font-medium text-brand-navy-800">
-            خلاصه کوتاه
+            Short summary
           </label>
           <input
             value={data.excerpt}
@@ -134,7 +138,7 @@ export default function BlogForm({
       </div>
 
       <div className="rounded-2xl border border-brand-border bg-white p-6">
-        <h2 className="mb-4 font-bold text-brand-navy-900">متن مقاله (پاراگراف به پاراگراف)</h2>
+        <h2 className="mb-4 font-bold text-brand-navy-900">Article content (paragraph by paragraph)</h2>
         <div className="flex flex-col gap-3">
           {data.content.map((paragraph, i) => (
             <div key={i} className="flex gap-2">
@@ -170,7 +174,7 @@ export default function BlogForm({
             className="flex items-center gap-1.5 self-start text-sm font-medium text-brand-purple-600 hover:underline"
           >
             <Plus size={16} />
-            افزودن پاراگراف
+            Add paragraph
           </button>
         </div>
       </div>
@@ -182,7 +186,7 @@ export default function BlogForm({
         disabled={saving}
         className="self-start rounded-full bg-brand-purple-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-brand-navy-900 disabled:opacity-50"
       >
-        {saving ? "در حال ذخیره..." : isEditing ? "ذخیره تغییرات" : "افزودن مقاله"}
+        {saving ? "Saving..." : isEditing ? "Save changes" : "Add article"}
       </button>
     </form>
   );

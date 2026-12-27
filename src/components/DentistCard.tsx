@@ -38,7 +38,7 @@ export default function DentistCard({ dentist }: { dentist: Dentist }) {
 
         <div className="flex items-center gap-2 text-xs text-brand-navy-700">
           <Award size={14} />
-          {dentist.experience_years} سال سابقه کاری
+          {dentist.experience_years} years of experience
         </div>
 
         <ul className="flex flex-col gap-1 border-t border-brand-border pt-3 text-xs text-brand-navy-700">

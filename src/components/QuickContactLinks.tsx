@@ -1,10 +1,10 @@
 import { MessageCircle } from "lucide-react";
 
 const quickLinks = [
-  { name: "واتس‌اپ", href: "https://wa.me/982100000000" },
-  { name: "ایتا", href: "https://eitaa.com/dentalclinic" },
-  { name: "بله", href: "https://ble.ir/dentalclinic" },
-  { name: "روبیکا", href: "https://rubika.ir/dentalclinic" },
+  { name: "WhatsApp", href: "https://wa.me/447700900123" },
+  { name: "Eitaa", href: "https://eitaa.com/dentalclinic" },
+  { name: "Bale", href: "https://ble.ir/dentalclinic" },
+  { name: "Rubika", href: "https://rubika.ir/dentalclinic" },
 ];
 
 export default function QuickContactLinks() {
@@ -12,7 +12,7 @@ export default function QuickContactLinks() {
     <div className="rounded-3xl border border-brand-border bg-white p-6">
       <h3 className="mb-4 flex items-center gap-2 font-bold text-brand-navy-900">
         <MessageCircle size={20} className="text-brand-purple-600" />
-        یا مستقیم پیام بدهید
+        Or message us directly
       </h3>
       <div className="flex flex-col gap-2">
         {quickLinks.map((link) => (

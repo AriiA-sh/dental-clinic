@@ -17,7 +17,7 @@ export default function TestimonialsClient({ reviews }: { reviews: Review[] }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
-  // چرخش خودکار هر ۵ ثانیه
+  // Auto-rotate every 5 seconds
   useEffect(() => {
     if (!isAutoPlaying || reviews.length <= 1) return;
     const interval = setInterval(() => {
@@ -43,17 +43,17 @@ export default function TestimonialsClient({ reviews }: { reviews: Review[] }) {
       onMouseLeave={() => setIsAutoPlaying(true)}
     >
       <div className="container mx-auto px-4">
-        {/* عنوان بخش */}
+        {/* Section heading */}
         <div className="text-center max-w-xl mx-auto space-y-2 mb-8">
           <span className="text-xs font-semibold uppercase tracking-wider text-brand-purple-600 bg-brand-purple-100 px-3 py-1 rounded-full">
-            نظرات بیماران
+            Patient reviews
           </span>
           <h2 className="text-2xl md:text-3xl font-extrabold text-brand-navy-900">
-            تجربه مراجعین کلینیک
+            What our patients say
           </h2>
         </div>
 
-        {/* استک سه بعدی کارت‌ها */}
+        {/* 3D card stack */}
         <div className="relative h-[250px] sm:h-[230px] w-full max-w-4xl mx-auto flex items-center justify-center overflow-hidden">
           {reviews.map((review, index) => {
             const total = reviews.length;
@@ -65,7 +65,7 @@ export default function TestimonialsClient({ reviews }: { reviews: Review[] }) {
             const isPrev = diff === -1 || (currentIndex === 0 && index === total - 1);
             const isNext = diff === 1 || (currentIndex === total - 1 && index === 0);
 
-            // فقط کارت فعال و کارت‌های چپ/راست رندر شوند
+            // Only render the active card and the cards on either side
             if (!isActive && !isPrev && !isNext && total > 2) return null;
 
             return (
@@ -90,7 +90,7 @@ export default function TestimonialsClient({ reviews }: { reviews: Review[] }) {
                 <Quote className="absolute top-4 left-4 text-brand-purple-600/10 size-10 pointer-events-none" />
 
                 <div className="space-y-3 relative z-10">
-                  {/* اطلاعات کاربر و امتیاز */}
+                  {/* User info and rating */}
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <div className="size-9 rounded-full bg-gradient-to-br from-brand-purple-600 to-indigo-700 text-white flex items-center justify-center font-bold text-sm shadow-sm">
@@ -110,9 +110,9 @@ export default function TestimonialsClient({ reviews }: { reviews: Review[] }) {
                     </div>
                   </div>
 
-                  {/* متن نظر */}
+                  {/* Review text */}
                   <p className="text-xs sm:text-sm text-brand-navy-800 leading-relaxed line-clamp-3 font-normal pt-1">
-                    «{review.comment}»
+                    “{review.comment}”
                   </p>
                 </div>
               </motion.div>
@@ -120,14 +120,14 @@ export default function TestimonialsClient({ reviews }: { reviews: Review[] }) {
           })}
         </div>
 
-        {/* دکمه‌های ناوبری و نقاط indicator */}
+        {/* Navigation buttons and indicator dots */}
         <div className="flex items-center justify-center gap-4 mt-4">
           <button
             onClick={handlePrev}
             className="p-2 rounded-full bg-white border border-brand-border text-brand-navy-900 hover:bg-brand-purple-600 hover:text-white transition-all shadow-sm"
-            aria-label="نظر قبلی"
+            aria-label="Previous review"
           >
-            <ChevronRight size={18} />
+            <ChevronLeft size={18} />
           </button>
 
           <div className="flex items-center gap-1.5">
@@ -140,7 +140,7 @@ export default function TestimonialsClient({ reviews }: { reviews: Review[] }) {
                     ? 'w-6 bg-brand-purple-600'
                     : 'w-2 bg-brand-border hover:bg-brand-navy-700'
                 }`}
-                aria-label={`اسلاید ${index + 1}`}
+                aria-label={`Go to slide ${index + 1}`}
               />
             ))}
           </div>
@@ -148,9 +148,9 @@ export default function TestimonialsClient({ reviews }: { reviews: Review[] }) {
           <button
             onClick={handleNext}
             className="p-2 rounded-full bg-white border border-brand-border text-brand-navy-900 hover:bg-brand-purple-600 hover:text-white transition-all shadow-sm"
-            aria-label="نظر بعدی"
+            aria-label="Next review"
           >
-            <ChevronLeft size={18} />
+            <ChevronRight size={18} />
           </button>
         </div>
       </div>

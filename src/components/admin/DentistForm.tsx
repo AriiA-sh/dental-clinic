@@ -64,7 +64,7 @@ export default function DentistForm({
     setSaving(false);
 
     if (result.error) {
-      setError("خطایی پیش آمد: " + result.error.message);
+      setError("Something went wrong: " + result.error.message);
       return;
     }
 
@@ -75,7 +75,7 @@ export default function DentistForm({
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
       <div className="rounded-2xl border border-brand-border bg-white p-6">
-        <h2 className="mb-4 font-bold text-brand-navy-900">عکس پروفایل</h2>
+        <h2 className="mb-4 font-bold text-brand-navy-900">Profile photo</h2>
         <ImageUploader
           bucket="dentist-photos"
           value={data.photo_url}
@@ -84,11 +84,11 @@ export default function DentistForm({
       </div>
 
       <div className="rounded-2xl border border-brand-border bg-white p-6">
-        <h2 className="mb-4 font-bold text-brand-navy-900">اطلاعات پایه</h2>
+        <h2 className="mb-4 font-bold text-brand-navy-900">Basic information</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label className="mb-1.5 block text-sm font-medium text-brand-navy-800">
-              نام کامل
+              Full name
             </label>
             <input
               value={data.name}
@@ -99,7 +99,7 @@ export default function DentistForm({
           </div>
           <div>
             <label className="mb-1.5 block text-sm font-medium text-brand-navy-800">
-              نامک (slug) — فقط انگلیسی
+              Slug — English only
             </label>
             <input
               value={data.slug}
@@ -114,7 +114,7 @@ export default function DentistForm({
 
         <div className="mt-4">
           <label className="mb-1.5 block text-sm font-medium text-brand-navy-800">
-            تخصص
+            Specialty
           </label>
           <input
             value={data.specialty}
@@ -126,7 +126,7 @@ export default function DentistForm({
 
         <div className="mt-4">
           <label className="mb-1.5 block text-sm font-medium text-brand-navy-800">
-            بیوگرافی
+            Biography
           </label>
           <textarea
             value={data.bio}
@@ -139,7 +139,7 @@ export default function DentistForm({
 
         <div className="mt-4">
           <label className="mb-1.5 block text-sm font-medium text-brand-navy-800">
-            سابقه کاری (سال)
+            Years of experience
           </label>
           <input
             type="number"
@@ -154,7 +154,7 @@ export default function DentistForm({
       </div>
 
       <div className="rounded-2xl border border-brand-border bg-white p-6">
-        <h2 className="mb-4 font-bold text-brand-navy-900">مدارک و دوره‌ها</h2>
+        <h2 className="mb-4 font-bold text-brand-navy-900">Credentials & courses</h2>
         <div className="flex flex-col gap-2">
           {data.credentials.map((credential, i) => (
             <div key={i} className="flex gap-2">
@@ -191,7 +191,7 @@ export default function DentistForm({
             className="flex items-center gap-1.5 self-start text-sm font-medium text-brand-purple-600 hover:underline"
           >
             <Plus size={16} />
-            افزودن مدرک
+            Add credential
           </button>
         </div>
       </div>
@@ -204,10 +204,10 @@ export default function DentistForm({
         className="self-start rounded-full bg-brand-purple-600 px-8 py-3 text-sm font-semibold text-white transition hover:bg-brand-navy-900 disabled:opacity-50"
       >
         {saving
-          ? "در حال ذخیره..."
+          ? "Saving..."
           : isEditing
-          ? "ذخیره تغییرات"
-          : "افزودن دندان‌پزشک"}
+          ? "Save changes"
+          : "Add dentist"}
       </button>
     </form>
   );

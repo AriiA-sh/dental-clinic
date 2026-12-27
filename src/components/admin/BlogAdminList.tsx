@@ -14,7 +14,7 @@ export default function BlogAdminList({ posts }: { posts: Post[] }) {
 
   const handleDelete = async (id: string, title: string) => {
     const confirmed = window.confirm(
-      `آیا از حذف «${title}» مطمئن هستید؟ این عمل قابل بازگشت نیست.`
+      `Are you sure you want to delete "${title}"? This action cannot be undone.`
     );
     if (!confirmed) return;
 
@@ -28,7 +28,7 @@ export default function BlogAdminList({ posts }: { posts: Post[] }) {
   if (posts.length === 0) {
     return (
       <p className="rounded-2xl border border-brand-border bg-white p-8 text-center text-brand-navy-700">
-        هنوز هیچ مقاله‌ای ثبت نشده است.
+        No articles have been added yet.
       </p>
     );
   }
@@ -49,7 +49,7 @@ export default function BlogAdminList({ posts }: { posts: Post[] }) {
             <Link
               href={`/admin/blog/${post.id}/edit`}
               className="flex size-9 items-center justify-center rounded-lg border border-brand-border text-brand-navy-700 transition hover:border-brand-purple-500 hover:text-brand-purple-600"
-              aria-label="ویرایش"
+              aria-label="Edit"
             >
               <Pencil size={16} />
             </Link>
@@ -57,7 +57,7 @@ export default function BlogAdminList({ posts }: { posts: Post[] }) {
               onClick={() => handleDelete(post.id, post.title)}
               disabled={deletingId === post.id}
               className="flex size-9 items-center justify-center rounded-lg border border-brand-border text-brand-navy-700 transition hover:border-red-400 hover:text-red-500 disabled:opacity-40"
-              aria-label="حذف"
+              aria-label="Delete"
             >
               <Trash2 size={16} />
             </button>
