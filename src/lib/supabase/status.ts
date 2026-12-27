@@ -52,12 +52,12 @@ export async function isSupabaseReachable(): Promise<boolean> {
 
   let reachable = false;
   try {
-    const response = await fetch(`${url}/rest/v1/`, {
+    const response = await fetch(`${url}/auth/v1/health`, {
       headers: {
         apikey: key,
         Authorization: `Bearer ${key}`,
       },
-      cache: "no-store",
+      next: { revalidate: 30 },
       signal: AbortSignal.timeout(2500),
     });
     reachable = response.ok;

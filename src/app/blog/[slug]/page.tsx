@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Clock, Calendar } from "lucide-react";
 import { getBlogPostBySlug, getBlogPosts } from "@/lib/content";
+import { formatDisplayDate } from "@/lib/date";
 
 export async function generateStaticParams() {
   const posts = await getBlogPosts();
@@ -68,7 +69,7 @@ export default async function BlogPostPage({
       <div className="mb-8 flex items-center gap-4 text-sm text-brand-navy-700">
         <span className="flex items-center gap-1.5">
           <Calendar size={14} />
-          {post.published_at}
+          {formatDisplayDate(post.published_at)}
         </span>
         <span className="flex items-center gap-1.5">
           <Clock size={14} />
