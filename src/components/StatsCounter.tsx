@@ -17,11 +17,8 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
   useEffect(() => {
     if (!isInView) return;
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     const controls = animate(0, value, {
-      duration: prefersReduced ? 0 : 1.8,
+      duration: 1.8,
       ease: "easeOut",
       onUpdate: (v) => setDisplay(Math.floor(v)),
     });

@@ -81,19 +81,21 @@ button:focus-visible {
   text-shadow: 0 1px 2px rgba(11, 19, 48, 0.35), 0 8px 24px rgba(11, 19, 48, 0.28);
 }
 
-/* Stats band: layered aurora glow + fine grid, plain CSS so every browser
-   renders it (no oklch / filter blur dependencies). */
+/* Stats band: bright lavender-ice gradient with dotted texture and a soft
+   diagonal light sweep. Intentionally light and clinical so it stays distinct
+   from the dark glass portfolio look. Plain CSS only. */
 .stats-band {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background-color: #0a1130;
+  background-color: #f3efff;
   background-image:
-    radial-gradient(60rem 30rem at 8% -18%, rgba(124, 58, 237, 0.6) 0%, rgba(124, 58, 237, 0) 62%),
-    radial-gradient(48rem 26rem at 98% 0%, rgba(59, 130, 246, 0.34) 0%, rgba(59, 130, 246, 0) 64%),
-    radial-gradient(52rem 28rem at 74% 120%, rgba(168, 85, 247, 0.42) 0%, rgba(168, 85, 247, 0) 60%),
-    linear-gradient(135deg, #080e2a 0%, #101a45 52%, #16123f 100%);
-  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+    radial-gradient(52rem 26rem at 4% -12%, rgba(124, 58, 237, 0.2) 0%, rgba(124, 58, 237, 0) 62%),
+    radial-gradient(46rem 24rem at 98% 112%, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0) 62%),
+    linear-gradient(150deg, #fcfbff 0%, #f2eeff 48%, #e8f3ff 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(124, 58, 237, 0.1);
 }
 
 .stats-band::before {
@@ -101,50 +103,51 @@ button:focus-visible {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 42px 42px;
-  -webkit-mask-image: radial-gradient(80% 90% at 50% 45%, #000 20%, transparent 80%);
-  mask-image: radial-gradient(80% 90% at 50% 45%, #000 20%, transparent 80%);
+  background-image: radial-gradient(
+    rgba(124, 58, 237, 0.18) 1px,
+    transparent 1.4px
+  );
+  background-size: 20px 20px;
+  -webkit-mask-image: radial-gradient(80% 95% at 50% 45%, #000 28%, transparent 85%);
+  mask-image: radial-gradient(80% 95% at 50% 45%, #000 28%, transparent 85%);
 }
 
 .stats-band::after {
   content: "";
   position: absolute;
-  inset: 0 0 auto 0;
-  height: 1px;
+  inset: -45% -10%;
   pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(167, 139, 250, 0.75) 25%,
-    rgba(96, 165, 250, 0.75) 52%,
-    rgba(167, 139, 250, 0.6) 78%,
-    transparent
+  background-image: linear-gradient(
+    115deg,
+    transparent 36%,
+    rgba(255, 255, 255, 0.72) 45%,
+    rgba(255, 255, 255, 0.18) 52%,
+    transparent 60%
   );
+  opacity: 0.65;
 }
 
 .stat-tile {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.4rem;
   padding: 1.15rem 0.75rem 1.05rem;
   border-radius: 1.1rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background-color: rgba(255, 255, 255, 0.045);
-  background-image: linear-gradient(
-    160deg,
-    rgba(255, 255, 255, 0.085) 0%,
-    rgba(255, 255, 255, 0.02) 100%
-  );
+  border: 1px solid rgba(124, 58, 237, 0.13);
+  background-color: #ffffff;
+  background-image: linear-gradient(165deg, #ffffff 0%, #faf8ff 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 18px 36px -24px rgba(2, 6, 23, 0.8);
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 18px 36px -24px rgba(76, 29, 149, 0.4),
+    0 2px 6px rgba(76, 29, 149, 0.05);
   text-align: center;
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .stat-tile::before {
@@ -154,39 +157,42 @@ button:focus-visible {
   height: 3px;
   margin-bottom: 0.15rem;
   border-radius: 999px;
-  background-color: #a78bfa;
-  background-image: linear-gradient(90deg, #a78bfa, #60a5fa);
+  background-color: #8b5cf6;
+  background-image: linear-gradient(90deg, #8b5cf6, #38bdf8);
 }
 
 .stat-tile:nth-child(2)::before {
-  background-image: linear-gradient(90deg, #c4b5fd, #818cf8);
+  background-image: linear-gradient(90deg, #a78bfa, #818cf8);
 }
 .stat-tile:nth-child(3)::before {
-  background-image: linear-gradient(90deg, #7dd3fc, #60a5fa);
+  background-image: linear-gradient(90deg, #38bdf8, #60a5fa);
 }
 .stat-tile:nth-child(4)::before {
-  background-image: linear-gradient(90deg, #f0abfc, #a78bfa);
+  background-image: linear-gradient(90deg, #e879f9, #a78bfa);
 }
 
 @media (hover: hover) {
   .stat-tile:hover {
     transform: translateY(-2px);
-    border-color: rgba(255, 255, 255, 0.18);
+    border-color: rgba(124, 58, 237, 0.28);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 24px 44px -22px rgba(76, 29, 149, 0.45),
+      0 3px 8px rgba(76, 29, 149, 0.07);
   }
 }
 
 .stat-number {
-  color: #ffffff;
+  color: #101b42;
   font-size: 1.9rem;
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 2px 18px rgba(124, 58, 237, 0.4);
 }
 
 .stat-label {
-  color: rgba(255, 255, 255, 0.78);
+  color: #5a6178;
   font-size: 0.75rem;
   line-height: 1.45;
 }
