@@ -76,9 +76,9 @@ export default function SubmitReviewForm() {
 
   if (isSubmitted) {
     return (
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-6 text-center space-y-3">
+      <div className="space-y-3 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5 text-center sm:p-6">
         <CheckCircle2 size={40} className="mx-auto text-emerald-600" />
-        <h3 className="font-bold text-emerald-900 text-lg">Your review has been submitted</h3>
+        <h3 className="text-lg font-bold text-emerald-900">Your review has been submitted</h3>
         <p className="text-xs text-emerald-700 leading-relaxed">
           Thank you for your feedback! Your review will appear on the site once
           our team has approved it.
@@ -100,10 +100,10 @@ export default function SubmitReviewForm() {
   }
 
   return (
-    <div className="rounded-2xl border border-brand-border bg-white p-6 shadow-sm space-y-5">
+    <div className="space-y-5 rounded-2xl border border-brand-border bg-white p-5 shadow-sm sm:p-6">
       <div className="space-y-1 text-center">
-        <h3 className="font-bold text-brand-navy-900 text-lg">Leave a review</h3>
-        <p className="text-xs text-brand-navy-700">
+        <h3 className="text-base font-bold text-brand-navy-900 sm:text-lg">Leave a review</h3>
+        <p className="text-xs leading-5 text-brand-navy-700">
           Your feedback helps us improve the quality of our care
         </p>
       </div>
@@ -121,7 +121,7 @@ export default function SubmitReviewForm() {
             value={patientName}
             onChange={(e) => setPatientName(e.target.value)}
             maxLength={120}
-            className="w-full rounded-xl border border-brand-border bg-brand-surface/40 px-3.5 py-2.5 text-sm outline-none transition focus:border-brand-purple-500 focus:bg-white"
+            className="min-h-12 w-full rounded-xl border border-brand-border bg-brand-surface/40 px-3.5 py-3 text-base outline-none transition focus:border-brand-purple-500 focus:bg-white sm:min-h-0 sm:py-2.5 sm:text-sm"
           />
         </div>
 
@@ -133,7 +133,7 @@ export default function SubmitReviewForm() {
           <select
             value={treatmentType}
             onChange={(e) => setTreatmentType(e.target.value)}
-            className="w-full rounded-xl border border-brand-border bg-brand-surface/40 px-3.5 py-2.5 text-sm outline-none transition focus:border-brand-purple-500 focus:bg-white"
+            className="min-h-12 w-full rounded-xl border border-brand-border bg-brand-surface/40 px-3.5 py-3 text-base outline-none transition focus:border-brand-purple-500 focus:bg-white sm:min-h-0 sm:py-2.5 sm:text-sm"
           >
             {SERVICES_LIST.map((service) => (
               <option key={service} value={service}>
@@ -148,7 +148,7 @@ export default function SubmitReviewForm() {
           <span className="block text-xs font-medium text-brand-navy-900 mb-1.5">
             Your rating
           </span>
-          <div className="flex items-center gap-1" dir="ltr">
+          <div className="-ml-2 flex items-center gap-0.5" dir="ltr">
             {[1, 2, 3, 4, 5].map((star) => (
               <button
                 key={star}
@@ -158,10 +158,10 @@ export default function SubmitReviewForm() {
                 onMouseLeave={() => setHoverRating(0)}
                 aria-label={`${star} star${star > 1 ? 's' : ''}`}
                 aria-pressed={rating === star}
-                className="p-0.5 transition-transform hover:scale-110"
+                className="flex size-11 items-center justify-center rounded-full transition-transform active:scale-95 sm:size-9"
               >
                 <Star
-                  size={22}
+                  size={24}
                   className={`${
                     star <= (hoverRating || rating)
                       ? 'fill-amber-400 text-amber-400'
@@ -185,7 +185,7 @@ export default function SubmitReviewForm() {
             placeholder="Tell us about your experience..."
             value={comment}
             onChange={(e) => setComment(e.target.value)}
-            className="w-full rounded-xl border border-brand-border bg-brand-surface/40 px-3.5 py-2.5 text-sm outline-none transition focus:border-brand-purple-500 focus:bg-white resize-none"
+            className="w-full resize-none rounded-xl border border-brand-border bg-brand-surface/40 px-3.5 py-3 text-base outline-none transition focus:border-brand-purple-500 focus:bg-white sm:py-2.5 sm:text-sm"
           />
         </div>
 
@@ -196,7 +196,7 @@ export default function SubmitReviewForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full rounded-full bg-brand-purple-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-navy-900 disabled:opacity-50 flex items-center justify-center gap-2"
+          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-purple-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-navy-900 disabled:opacity-50"
         >
           <Send size={15} />
           {isSubmitting ? 'Submitting...' : 'Submit review'}

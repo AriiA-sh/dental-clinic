@@ -35,7 +35,54 @@
   --color-brand-border: var(--color-border);
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
+  min-height: 100dvh;
+  overflow-x: clip;
   background: var(--background);
   color: var(--foreground);
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-purple-600);
+  outline-offset: 2px;
+}
+
+.site-header {
+  padding-top: env(safe-area-inset-top);
+}
+
+.site-footer-bottom {
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* 16px inputs prevent iOS Safari from zooming the page on focus. */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }

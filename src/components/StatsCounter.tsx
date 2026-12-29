@@ -26,7 +26,10 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   }, [isInView, value]);
 
   return (
-    <span ref={ref} className="text-4xl font-bold text-white sm:text-5xl">
+    <span
+      ref={ref}
+      className="text-3xl font-bold tabular-nums text-white sm:text-4xl md:text-5xl"
+    >
       {display.toLocaleString("en-US")}
       {suffix}
     </span>
@@ -36,7 +39,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 export default function StatsCounter() {
   return (
     <section className="bg-brand-navy-900">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-16 text-center md:grid-cols-4">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-12 text-center sm:gap-8 sm:py-16 md:grid-cols-4">
         {stats.map((stat, i) => (
           <motion.div
             key={stat.label}
@@ -47,7 +50,9 @@ export default function StatsCounter() {
             className="flex flex-col items-center gap-2"
           >
             <Counter value={stat.value} suffix={stat.suffix} />
-            <span className="text-sm text-white/70">{stat.label}</span>
+            <span className="text-xs leading-5 text-white/70 sm:text-sm">
+              {stat.label}
+            </span>
           </motion.div>
         ))}
       </div>

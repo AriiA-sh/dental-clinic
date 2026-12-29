@@ -49,10 +49,10 @@ export default async function BlogPostPage({
   }
 
   return (
-    <article className="mx-auto max-w-2xl px-4 py-16">
+    <article className="mx-auto max-w-2xl px-4 py-10 sm:py-16">
       <Link
         href="/blog"
-        className="mb-6 flex items-center gap-1 text-sm text-brand-navy-700 hover:text-brand-purple-600"
+        className="mb-5 inline-flex min-h-10 items-center gap-1.5 text-sm text-brand-navy-700 hover:text-brand-purple-600 sm:mb-6"
       >
         <ArrowLeft size={16} />
         Back to the health blog
@@ -62,11 +62,11 @@ export default async function BlogPostPage({
         {post.category}
       </span>
 
-      <h1 className="mb-4 text-2xl font-bold text-brand-navy-900 sm:text-3xl">
+      <h1 className="mb-4 text-2xl font-bold leading-snug text-brand-navy-900 sm:text-3xl sm:leading-tight">
         {post.title}
       </h1>
 
-      <div className="mb-8 flex items-center gap-4 text-sm text-brand-navy-700">
+      <div className="mb-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-brand-navy-700 sm:mb-8 sm:text-sm">
         <span className="flex items-center gap-1.5">
           <Calendar size={14} />
           {formatDisplayDate(post.published_at)}
@@ -79,7 +79,10 @@ export default async function BlogPostPage({
 
       <div className="flex flex-col gap-5">
         {post.content.map((paragraph, i) => (
-          <p key={i} className="text-base leading-9 text-brand-navy-800">
+          <p
+            key={i}
+            className="text-[15px] leading-8 text-brand-navy-800 sm:text-base sm:leading-9"
+          >
             {paragraph}
           </p>
         ))}
@@ -87,7 +90,7 @@ export default async function BlogPostPage({
 
       <Link
         href="/booking"
-        className="mt-10 flex w-full items-center justify-center rounded-full bg-brand-purple-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-navy-900"
+        className="mt-9 flex min-h-12 w-full items-center justify-center rounded-full bg-brand-purple-600 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-navy-900 sm:mt-10 sm:py-3"
       >
         Book a free consultation
       </Link>

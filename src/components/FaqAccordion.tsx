@@ -24,7 +24,7 @@ export default function FaqAccordion({
   };
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-2.5 sm:gap-3">
       {items.map((faq, i) => {
         const isOpen = openIndex === i;
         return (
@@ -35,10 +35,10 @@ export default function FaqAccordion({
             <button
               type="button"
               onClick={() => toggle(i)}
-              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-start"
+              className="flex min-h-14 w-full items-center justify-between gap-3 px-4 py-4 text-start sm:gap-4 sm:px-5"
               aria-expanded={isOpen}
             >
-              <span className="font-medium text-brand-navy-900">
+              <span className="text-sm font-medium leading-6 text-brand-navy-900 sm:text-base">
                 {faq.question}
               </span>
               <ChevronDown
@@ -58,7 +58,7 @@ export default function FaqAccordion({
                   transition={{ duration: 0.25, ease: "easeInOut" }}
                   className="overflow-hidden"
                 >
-                  <p className="px-5 pb-4 text-sm leading-8 text-brand-navy-700">
+                  <p className="px-4 pb-4 text-sm leading-7 text-brand-navy-700 sm:px-5 sm:pb-5 sm:leading-8">
                     {faq.answer}
                   </p>
                 </motion.div>

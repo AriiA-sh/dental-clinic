@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Phone, MapPin, MessageCircle } from "lucide-react";
+import { Phone, MapPin, MessageCircle, Smile } from "lucide-react";
 
 const quickLinks = [
   { href: "/services", label: "Services" },
@@ -11,24 +11,31 @@ const quickLinks = [
 
 export default function Footer() {
   return (
-    <footer className="mt-20 border-t border-brand-border bg-brand-navy-950 text-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 text-start md:grid-cols-[1.3fr_1fr_1fr]">
-        <div>
-          <h3 className="mb-4 text-lg font-bold">Bright Smile Dental Clinic</h3>
-          <p className="max-w-xs text-sm leading-8 text-white/70">
+    <footer className="site-footer mt-12 border-t border-brand-border bg-brand-navy-950 text-white sm:mt-20">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-10 text-start sm:grid-cols-2 sm:gap-10 sm:py-12 md:grid-cols-[1.3fr_1fr_1fr] md:py-14">
+        <div className="sm:col-span-2 md:col-span-1">
+          <h3 className="mb-4 flex items-center gap-2.5 text-lg font-bold">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-brand-purple-600 text-white">
+              <Smile size={18} />
+            </span>
+            Bright Smile Dental Clinic
+          </h3>
+          <p className="max-w-xs text-sm leading-7 text-white/70 sm:leading-8">
             Specialized dental care with the latest equipment and an
             experienced team, by your side for a healthy smile.
           </p>
         </div>
 
         <div>
-          <h3 className="mb-4 text-lg font-bold">Quick links</h3>
-          <ul className="flex flex-col gap-3">
+          <h3 className="mb-3 text-base font-bold sm:mb-4 sm:text-lg">
+            Quick links
+          </h3>
+          <ul className="flex flex-col gap-1">
             {quickLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-sm text-white/70 transition hover:text-brand-purple-500"
+                  className="inline-flex min-h-11 items-center py-1 text-sm text-white/70 transition hover:text-brand-purple-500"
                 >
                   {link.label}
                 </Link>
@@ -38,26 +45,31 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="mb-4 text-lg font-bold">Contact us</h3>
-          <ul className="flex flex-col gap-3 text-sm text-white/70">
-            <li className="flex items-center gap-2">
-              <Phone size={16} className="shrink-0" />
-              <a href="tel:+442071234567" className="hover:text-brand-purple-500">
+          <h3 className="mb-3 text-base font-bold sm:mb-4 sm:text-lg">
+            Contact us
+          </h3>
+          <ul className="flex flex-col gap-1 text-sm text-white/70">
+            <li>
+              <a
+                href="tel:+442071234567"
+                className="inline-flex min-h-10 items-center gap-2 py-1 transition hover:text-brand-purple-500"
+              >
+                <Phone size={16} className="shrink-0" />
                 +44 20 7123 4567
               </a>
             </li>
-            <li className="flex items-center gap-2">
-              <MessageCircle size={16} className="shrink-0" />
-              
-              <a  href="https://wa.me/447700900123"
+            <li>
+              <a
+                href="https://wa.me/447700900123"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-brand-purple-500"
+                className="inline-flex min-h-10 items-center gap-2 py-1 transition hover:text-brand-purple-500"
               >
+                <MessageCircle size={16} className="shrink-0" />
                 Chat on WhatsApp
               </a>
             </li>
-            <li className="flex items-start gap-2">
+            <li className="flex min-h-10 items-start gap-2 py-1">
               <MapPin size={16} className="mt-1 shrink-0" />
               <span>12 Harley Street, London</span>
             </li>
@@ -65,8 +77,9 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10 py-4 text-center text-xs text-white/50">
-        © {new Date().getFullYear()} Bright Smile Dental Clinic. All rights reserved.
+      <div className="site-footer-bottom border-t border-white/10 px-4 pt-4 text-center text-xs text-white/50">
+        © {new Date().getFullYear()} Bright Smile Dental Clinic. All rights
+        reserved.
       </div>
     </footer>
   );

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import SiteChrome from "@/components/SiteChrome";
@@ -15,6 +15,13 @@ const defaultTitle =
   "Bright Smile Dental Clinic | Free Consultation & Online Appointments";
 const defaultDescription =
   "Specialized dental care with modern equipment and an experienced team — book an appointment online, browse treatments and meet our dentists.";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#101b42",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

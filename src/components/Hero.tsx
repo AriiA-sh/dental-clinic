@@ -26,45 +26,45 @@ export default function Hero() {
         aria-hidden="true"
         animate={{ x: [0, 20, 0], y: [0, 30, 0] }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-brand-purple-500/40 blur-3xl md:size-96"
+        className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full bg-brand-purple-500/40 blur-3xl sm:size-72 md:size-96"
       />
       <motion.div
         aria-hidden="true"
         animate={{ x: [0, -25, 0], y: [0, -20, 0] }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -left-24 top-1/3 size-64 rounded-full bg-brand-purple-400/25 blur-3xl md:size-80"
+        className="pointer-events-none absolute -left-24 top-1/3 size-56 rounded-full bg-brand-purple-400/25 blur-3xl sm:size-64 md:size-80"
       />
 
       {/* Content */}
-      <div className="relative mx-auto flex min-h-[560px] max-w-6xl flex-col items-center justify-center gap-8 px-4 py-16 text-center md:min-h-[640px]">
-        <span className="flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-white backdrop-blur">
-          <ShieldCheck size={16} />
+      <div className="relative mx-auto flex min-h-[540px] max-w-6xl flex-col items-center justify-center gap-5 px-4 py-14 text-center sm:min-h-[600px] sm:gap-7 sm:py-16 md:min-h-[640px] md:gap-8">
+        <span className="flex max-w-full items-center justify-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-center text-xs font-medium leading-snug text-white backdrop-blur sm:px-4 sm:text-sm">
+          <ShieldCheck size={16} className="shrink-0" />
           Officially licensed by the medical council
         </span>
 
-        <h1 className="max-w-2xl text-3xl font-bold leading-relaxed text-white sm:text-4xl md:text-5xl">
+        <h1 className="max-w-2xl text-[27px] font-extrabold leading-[1.3] tracking-tight text-white sm:text-4xl sm:leading-tight md:text-5xl">
           The smile you have always wanted,
-          <br />
+          <br className="hidden sm:block" />{" "}
           in the hands of our experts
         </h1>
 
-        <p className="max-w-xl text-base leading-8 text-white/85 md:text-lg">
+        <p className="max-w-xl text-sm leading-7 text-white/85 sm:text-base sm:leading-8 md:text-lg">
           From your first consultation to the final treatment, we are with you
           every step of the way. An experienced team, modern equipment, and a
           calm environment for a stress-free experience.
         </p>
 
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <div className="flex w-full max-w-sm flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row">
           <Link
             href="/booking"
-            className="flex items-center justify-center gap-2 rounded-full bg-brand-purple-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-purple-500"
+            className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-purple-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-purple-950/20 transition hover:bg-brand-purple-500 active:scale-[0.98] sm:py-3"
           >
             <CalendarCheck size={18} />
             Book an appointment online
           </Link>
           <a
             href="tel:+442071234567"
-            className="flex items-center justify-center gap-2 rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-brand-navy-900"
+            className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/40 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white hover:text-brand-navy-900 active:scale-[0.98] sm:py-3"
           >
             Call the clinic
           </a>

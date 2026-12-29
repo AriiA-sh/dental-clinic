@@ -25,18 +25,18 @@ export default async function ServicesPage() {
   const services = await getServices();
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-16">
-      <div className="mb-12 text-center">
-        <h1 className="text-3xl font-bold text-brand-navy-900">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:py-16">
+      <div className="mb-8 text-center sm:mb-12">
+        <h1 className="text-2xl font-bold text-brand-navy-900 sm:text-3xl">
           Our specialized services
         </h1>
-        <p className="mt-3 text-brand-navy-700">
+        <p className="mx-auto mt-2.5 max-w-xl text-sm leading-6 text-brand-navy-700 sm:mt-3 sm:text-base">
           The full range of treatments we offer, so you can choose with
           confidence
         </p>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
         {services.map((service) => (
           <ServiceCard
             key={service.slug}

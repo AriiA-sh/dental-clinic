@@ -24,15 +24,16 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
 
   return (
     <div>
-      <div className="mb-10 flex flex-wrap justify-center gap-2">
+      <div className="no-scrollbar -mx-4 mb-8 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mb-10 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:pb-0">
         {galleryFilters.map((filter) => (
           <button
             key={filter.slug}
             type="button"
             onClick={() => setActiveFilter(filter.slug)}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+            aria-pressed={activeFilter === filter.slug}
+            className={`min-h-11 shrink-0 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-medium transition active:scale-95 ${
               activeFilter === filter.slug
-                ? "bg-brand-purple-600 text-white"
+                ? "bg-brand-purple-600 text-white shadow-md shadow-brand-purple-600/20"
                 : "bg-white text-brand-navy-700 hover:bg-brand-purple-100"
             }`}
           >
@@ -41,7 +42,10 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
         ))}
       </div>
 
-      <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.div
+        layout
+        className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3"
+      >
         {filteredItems.map((item) => (
           <motion.div
             layout
@@ -58,7 +62,7 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
                     src={item.before_image_url}
                     alt={`${item.title} - Before`}
                     fill
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px"
+                    sizes="(max-width: 640px) 45vw, (max-width: 1024px) 33vw, 280px"
                     className="object-cover"
                   />
                 ) : (
@@ -66,7 +70,7 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
                     <ImageIcon size={28} className="text-brand-purple-300" />
                   </div>
                 )}
-                <span className="absolute bottom-2 end-2 rounded-full bg-black/60 px-2 py-0.5 text-xs text-white">
+                <span className="absolute bottom-1.5 end-1.5 rounded-full bg-black/65 px-2 py-0.5 text-[10px] font-medium text-white sm:bottom-2 sm:end-2 sm:text-xs">
                   Before
                 </span>
               </div>
@@ -76,7 +80,7 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
                     src={item.after_image_url}
                     alt={`${item.title} - After`}
                     fill
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px"
+                    sizes="(max-width: 640px) 45vw, (max-width: 1024px) 33vw, 280px"
                     className="object-cover"
                   />
                 ) : (
@@ -84,13 +88,13 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
                     <ImageIcon size={28} className="text-brand-purple-300" />
                   </div>
                 )}
-                <span className="absolute bottom-2 start-2 rounded-full bg-black/60 px-2 py-0.5 text-xs text-white">
+                <span className="absolute bottom-1.5 start-1.5 rounded-full bg-black/65 px-2 py-0.5 text-[10px] font-medium text-white sm:bottom-2 sm:start-2 sm:text-xs">
                   After
                 </span>
               </div>
             </div>
-            <div className="p-4">
-              <h3 className="font-medium text-brand-navy-900">
+            <div className="p-3.5 sm:p-4">
+              <h3 className="text-sm font-medium leading-snug text-brand-navy-900 sm:text-base">
                 {item.title}
               </h3>
             </div>

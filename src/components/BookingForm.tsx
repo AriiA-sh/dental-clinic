@@ -105,12 +105,12 @@ export default function BookingForm({
 
   if (submitted) {
     return (
-      <div className="flex flex-col items-center gap-4 rounded-3xl bg-white p-10 text-center shadow-sm">
+      <div className="flex flex-col items-center gap-4 rounded-3xl bg-white p-7 text-center shadow-sm sm:p-10">
         <CheckCircle2 size={48} className="text-brand-purple-600" />
-        <h2 className="text-xl font-bold text-brand-navy-900">
+        <h2 className="text-lg font-bold text-brand-navy-900 sm:text-xl">
           Your request has been received
         </h2>
-        <p className="max-w-sm text-sm leading-7 text-brand-navy-700">
+        <p className="max-w-sm text-sm leading-6 text-brand-navy-700 sm:leading-7">
           Our team will call you shortly to confirm the exact appointment time.
         </p>
         {isDemo && (
@@ -124,42 +124,47 @@ export default function BookingForm({
   }
 
   return (
-    <div className="rounded-3xl bg-white p-6 shadow-sm md:p-10">
+    <div className="rounded-3xl bg-white p-5 shadow-sm sm:p-8 md:p-10">
       {/* Progress indicator */}
-      <div className="mb-8 flex items-center gap-2">
-        {Array.from({ length: totalSteps }).map((_, i) => (
-          <div
-            key={i}
-            className={`h-1.5 flex-1 rounded-full transition-colors ${
-              i + 1 <= step ? "bg-brand-purple-600" : "bg-brand-border"
-            }`}
-          />
-        ))}
+      <div className="mb-6 flex items-center gap-3 sm:mb-8">
+        <div className="flex flex-1 items-center gap-2">
+          {Array.from({ length: totalSteps }).map((_, i) => (
+            <div
+              key={i}
+              className={`h-1.5 flex-1 rounded-full transition-colors ${
+                i + 1 <= step ? "bg-brand-purple-600" : "bg-brand-border"
+              }`}
+            />
+          ))}
+        </div>
+        <span className="shrink-0 text-xs font-medium text-brand-navy-700">
+          Step {step} of {totalSteps}
+        </span>
       </div>
 
       <AnimatePresence mode="wait">
         <motion.div
           key={step}
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: 20 }}
-          transition={{ duration: 0.25 }}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.22 }}
         >
           {step === 1 && (
             <div>
-              <h2 className="mb-1 text-lg font-bold text-brand-navy-900">
+              <h2 className="mb-1 text-base font-bold text-brand-navy-900 sm:text-lg">
                 Which service would you like to book?
               </h2>
-              <p className="mb-6 text-sm text-brand-navy-700">
+              <p className="mb-5 text-sm leading-6 text-brand-navy-700 sm:mb-6">
                 Choose the service you need
               </p>
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-2">
                 {services.map((service) => (
                   <button
                     key={service.slug}
                     type="button"
                     onClick={() => updateField("serviceSlug", service.slug)}
-                    className={`rounded-xl border px-4 py-3 text-start text-sm font-medium transition ${
+                    className={`flex min-h-[52px] items-center rounded-xl border px-4 py-3 text-start text-sm font-medium leading-snug transition active:scale-[0.99] ${
                       formData.serviceSlug === service.slug
                         ? "border-brand-purple-600 bg-brand-purple-100 text-brand-purple-700"
                         : "border-brand-border text-brand-navy-800 hover:border-brand-purple-500"
@@ -174,10 +179,10 @@ export default function BookingForm({
 
           {step === 2 && (
             <div>
-              <h2 className="mb-1 text-lg font-bold text-brand-navy-900">
+              <h2 className="mb-1 text-base font-bold text-brand-navy-900 sm:text-lg">
                 Your contact details
               </h2>
-              <p className="mb-6 text-sm text-brand-navy-700">
+              <p className="mb-5 text-sm leading-6 text-brand-navy-700 sm:mb-6">
                 Our team will use this to reach you
               </p>
               <div className="flex flex-col gap-4">
@@ -195,7 +200,7 @@ export default function BookingForm({
                     onChange={(e) => updateField("name", e.target.value)}
                     autoComplete="name"
                     maxLength={120}
-                    className="w-full rounded-xl border border-brand-border px-4 py-3 text-sm outline-none focus:border-brand-purple-500"
+                    className="min-h-12 w-full rounded-xl border border-brand-border px-4 py-3 text-base outline-none focus:border-brand-purple-500 sm:min-h-0 sm:py-2.5 sm:text-sm"
                   />
                 </div>
                 <div>
@@ -214,7 +219,7 @@ export default function BookingForm({
                     onChange={(e) => updateField("phone", e.target.value)}
                     placeholder="+44 7700 900123"
                     maxLength={17}
-                    className={`w-full rounded-xl border px-4 py-3 text-sm outline-none ${
+                    className={`min-h-12 w-full rounded-xl border px-4 py-3 text-base outline-none sm:min-h-0 sm:py-2.5 sm:text-sm ${
                       formData.phone.length > 0 && !isValidPhone(formData.phone)
                         ? "border-red-400 focus:border-red-500"
                         : "border-brand-border focus:border-brand-purple-500"
@@ -232,10 +237,10 @@ export default function BookingForm({
 
           {step === 3 && (
             <div>
-              <h2 className="mb-1 text-lg font-bold text-brand-navy-900">
+              <h2 className="mb-1 text-base font-bold text-brand-navy-900 sm:text-lg">
                 Your preferred time
               </h2>
-              <p className="mb-6 text-sm text-brand-navy-700">
+              <p className="mb-5 text-sm leading-6 text-brand-navy-700 sm:mb-6">
                 This field is optional — our team will confirm the exact time
                 with you
               </p>
@@ -246,7 +251,7 @@ export default function BookingForm({
                 maxLength={200}
                 placeholder="e.g. Saturday mornings or Mondays"
                 aria-label="Preferred time"
-                className="w-full rounded-xl border border-brand-border px-4 py-3 text-sm outline-none focus:border-brand-purple-500"
+                className="min-h-12 w-full rounded-xl border border-brand-border px-4 py-3 text-base outline-none focus:border-brand-purple-500 sm:min-h-0 sm:py-2.5 sm:text-sm"
               />
             </div>
           )}
@@ -259,12 +264,12 @@ export default function BookingForm({
           {submitError}
         </p>
       )}
-      <div className="mt-8 flex items-center justify-between">
+      <div className="mt-7 flex items-center justify-between gap-3 sm:mt-8">
         <button
           type="button"
           onClick={back}
           disabled={step === 1}
-          className="flex items-center gap-1 text-sm font-medium text-brand-navy-700 disabled:opacity-0"
+          className="-ml-2 flex min-h-11 items-center gap-1 px-2 text-sm font-medium text-brand-navy-700 disabled:opacity-0"
         >
           <ChevronLeft size={18} />
           Back
@@ -274,7 +279,7 @@ export default function BookingForm({
           type="button"
           onClick={next}
           disabled={!canGoNext()}
-          className="flex items-center gap-2 rounded-full bg-brand-purple-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-navy-900 disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-purple-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-navy-900 disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-0 sm:py-2.5"
         >
           {step === totalSteps
             ? submitting

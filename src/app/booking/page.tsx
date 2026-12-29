@@ -20,17 +20,17 @@ export default async function BookingPage({
     typeof params.service === "string" ? params.service : "";
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-16">
-      <div className="mb-10 text-center">
-        <h1 className="text-3xl font-bold text-brand-navy-900">
+    <div className="mx-auto max-w-2xl px-4 py-10 sm:py-16">
+      <div className="mb-7 text-center sm:mb-10">
+        <h1 className="text-2xl font-bold leading-tight text-brand-navy-900 sm:text-3xl">
           Book an appointment online
         </h1>
-        <p className="mt-3 text-brand-navy-700">
+        <p className="mx-auto mt-2.5 max-w-xl text-sm leading-6 text-brand-navy-700 sm:mt-3 sm:text-base">
           Book your visit in three simple steps
         </p>
       </div>
 
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-5 sm:gap-6">
         <BookingForm
           services={services.map((service) => ({
             slug: service.slug,

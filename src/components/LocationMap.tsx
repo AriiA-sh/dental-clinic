@@ -7,8 +7,7 @@ export default function LocationMap() {
       <iframe
         title="Clinic location on the map"
         src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
-        width="100%"
-        height="360"
+        className="h-[280px] w-full sm:h-[360px]"
         style={{ border: 0 }}
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
