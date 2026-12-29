@@ -18,8 +18,8 @@ export default function Hero() {
         className="object-cover"
       />
 
-      {/* Dark overlay for text readability */}
-      <div className="absolute inset-0 bg-gradient-to-t from-brand-navy-950/90 via-brand-navy-950/70 to-brand-navy-950/50" />
+      {/* Dark overlay for text readability (plain CSS fallback included) */}
+      <div className="hero-scrim absolute inset-0" />
 
       {/* Animated gradient shapes (over the image, under the text) */}
       <motion.div
@@ -42,13 +42,13 @@ export default function Hero() {
           Officially licensed by the medical council
         </span>
 
-        <h1 className="max-w-2xl text-[27px] font-extrabold leading-[1.3] tracking-tight text-white sm:text-4xl sm:leading-tight md:text-5xl">
+        <h1 className="hero-copy max-w-2xl text-[27px] font-extrabold leading-[1.3] tracking-tight text-white sm:text-4xl sm:leading-tight md:text-5xl">
           The smile you have always wanted,
           <br className="hidden sm:block" />{" "}
           in the hands of our experts
         </h1>
 
-        <p className="max-w-xl text-sm leading-7 text-white/85 sm:text-base sm:leading-8 md:text-lg">
+        <p className="hero-copy max-w-xl text-sm leading-7 text-white/95 sm:text-base sm:leading-8 md:text-lg">
           From your first consultation to the final treatment, we are with you
           every step of the way. An experienced team, modern equipment, and a
           calm environment for a stress-free experience.

@@ -38,7 +38,7 @@ export default function LoginForm({ notice }: { notice?: string }) {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-brand-surface px-4">
-      <div className="relative w-full max-w-sm overflow-hidden rounded-3xl bg-gradient-to-br from-brand-purple-600 to-brand-navy-900 p-8 shadow-lg">
+      <div className="relative w-full max-w-sm overflow-hidden rounded-3xl bg-brand-purple-600 bg-gradient-to-br from-brand-purple-600 to-brand-navy-900 p-8 shadow-lg">
         {/* Decorative blurred shapes */}
         <div
           aria-hidden="true"

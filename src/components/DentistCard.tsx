@@ -29,7 +29,7 @@ export default function DentistCard({ dentist }: { dentist: Dentist }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-brand-border bg-white">
       <div className="flex items-center gap-4 p-4 pb-0 sm:block sm:p-0">
-        <div className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-brand-purple-600 via-brand-purple-500 to-brand-navy-800 sm:aspect-square sm:size-auto sm:w-full sm:rounded-none">
+        <div className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-brand-purple-600 bg-gradient-to-br from-brand-purple-600 via-brand-purple-500 to-brand-navy-800 sm:aspect-square sm:size-auto sm:w-full sm:rounded-none">
           {dentist.photo_url ? (
             <Image
               src={dentist.photo_url}

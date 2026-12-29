@@ -63,6 +63,22 @@ button:focus-visible {
 
 .site-header {
   padding-top: env(safe-area-inset-top);
+  background-color: rgba(255, 255, 255, 0.96);
+}
+
+/* Plain CSS overlay so the hero stays readable on older mobile browsers. */
+.hero-scrim {
+  background-color: rgba(11, 19, 48, 0.66);
+  background-image: linear-gradient(
+    to top,
+    rgba(11, 19, 48, 0.95) 0%,
+    rgba(11, 19, 48, 0.74) 55%,
+    rgba(11, 19, 48, 0.5) 100%
+  );
+}
+
+.hero-copy {
+  text-shadow: 0 1px 2px rgba(11, 19, 48, 0.35), 0 8px 24px rgba(11, 19, 48, 0.28);
 }
 
 .site-footer-bottom {
