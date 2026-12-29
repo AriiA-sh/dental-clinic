@@ -11,6 +11,9 @@ const servicesWithImages = new Set([
   "veneer",
   "whitening",
   "pediatric",
+  "composite",
+  "anesthesia",
+  "lab",
 ]);
 
 export default async function ServicesOverview() {
