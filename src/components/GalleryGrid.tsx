@@ -24,14 +24,14 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
 
   return (
     <div>
-      <div className="no-scrollbar -mx-4 mb-8 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mb-10 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:pb-0">
+      <div className="no-scrollbar -mx-4 mb-8 flex snap-x snap-mandatory gap-2 overflow-x-auto scroll-px-4 px-4 pb-2 sm:mx-0 sm:mb-10 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:pb-0">
         {galleryFilters.map((filter) => (
           <button
             key={filter.slug}
             type="button"
             onClick={() => setActiveFilter(filter.slug)}
             aria-pressed={activeFilter === filter.slug}
-            className={`min-h-11 shrink-0 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-medium transition active:scale-95 ${
+            className={`min-h-11 shrink-0 snap-start whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-medium transition active:scale-95 ${
               activeFilter === filter.slug
                 ? "bg-brand-purple-600 text-white shadow-md shadow-brand-purple-600/20"
                 : "bg-white text-brand-navy-700 hover:bg-brand-purple-100"

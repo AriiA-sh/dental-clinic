@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, animate } from "framer-motion";
+import { useInView, animate } from "framer-motion";
 
 const stats = [
   { value: 12000, suffix: "+", label: "Happy patients" },
@@ -40,20 +40,13 @@ export default function StatsCounter() {
   return (
     <section className="bg-brand-navy-900">
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-12 text-center sm:gap-8 sm:py-16 md:grid-cols-4">
-        {stats.map((stat, i) => (
-          <motion.div
-            key={stat.label}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: i * 0.1 }}
-            className="flex flex-col items-center gap-2"
-          >
+        {stats.map((stat) => (
+          <div key={stat.label} className="flex flex-col items-center gap-2">
             <Counter value={stat.value} suffix={stat.suffix} />
             <span className="text-xs leading-5 text-white/70 sm:text-sm">
               {stat.label}
             </span>
-          </motion.div>
+          </div>
         ))}
       </div>
     </section>

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Award, User } from "lucide-react";
+import { Award } from "lucide-react";
 
 type Dentist = {
   id: string;
@@ -12,11 +12,24 @@ type Dentist = {
   photo_url: string | null;
 };
 
+function initialsOf(name: string) {
+  const parts = name
+    .replace(/^Dr\.?\s+/i, "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  const letters = parts
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
+  return letters || "BS";
+}
+
 export default function DentistCard({ dentist }: { dentist: Dentist }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-brand-border bg-white">
       <div className="flex items-center gap-4 p-4 pb-0 sm:block sm:p-0">
-        <div className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-brand-purple-100 sm:aspect-square sm:size-auto sm:w-full sm:rounded-none">
+        <div className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-brand-purple-600 via-brand-purple-500 to-brand-navy-800 sm:aspect-square sm:size-auto sm:w-full sm:rounded-none">
           {dentist.photo_url ? (
             <Image
               src={dentist.photo_url}
@@ -26,7 +39,22 @@ export default function DentistCard({ dentist }: { dentist: Dentist }) {
               className="object-cover"
             />
           ) : (
-            <User className="size-8 text-brand-purple-400 sm:size-12" />
+            <>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-4 -top-5 size-16 rounded-full bg-white/25 blur-2xl sm:size-28"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-8 -left-6 size-16 rounded-full bg-brand-purple-500/40 blur-2xl sm:size-28"
+              />
+              <span
+                aria-hidden="true"
+                className="relative select-none text-2xl font-extrabold tracking-tight text-white sm:text-5xl"
+              >
+                {initialsOf(dentist.name)}
+              </span>
+            </>
           )}
         </div>
 

@@ -1,10 +1,37 @@
-import { Phone, MapPin, Clock, MessageCircle, Send } from "lucide-react";
+import { Phone, MapPin, Clock, Send } from "lucide-react";
+
+function InstagramIcon({
+  size = 17,
+  className,
+}: {
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
 
 const socialLinks = [
   {
     name: "Instagram",
     href: "https://instagram.com/dentalclinic",
-    icon: MessageCircle,
+    icon: InstagramIcon,
   },
   { name: "Telegram", href: "https://t.me/dentalclinic", icon: Send },
 ];
@@ -55,7 +82,7 @@ export default function ContactInfo() {
 
       <div className="border-t border-brand-border pt-5 sm:pt-6">
         <div className="mb-3 text-sm text-brand-navy-700">Social media</div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-2.5">
           {socialLinks.map((social) => (
             <a
               key={social.name}
@@ -63,9 +90,10 @@ export default function ContactInfo() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={social.name}
-              className="flex size-11 items-center justify-center rounded-full bg-brand-purple-100 text-brand-purple-600 transition hover:bg-brand-purple-600 hover:text-white"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-purple-100 px-4 py-2.5 text-sm font-medium text-brand-purple-700 transition hover:bg-brand-purple-600 hover:text-white"
             >
-              <social.icon size={19} />
+              <social.icon size={17} className="shrink-0" />
+              {social.name}
             </a>
           ))}
         </div>
