@@ -39,22 +39,12 @@ export default function DentistCard({ dentist }: { dentist: Dentist }) {
               className="object-cover"
             />
           ) : (
-            <>
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-4 -top-5 size-16 rounded-full bg-white/25 blur-2xl sm:size-28"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-8 -left-6 size-16 rounded-full bg-brand-purple-500/40 blur-2xl sm:size-28"
-              />
-              <span
-                aria-hidden="true"
-                className="relative select-none text-2xl font-extrabold tracking-tight text-white sm:text-5xl"
-              >
-                {initialsOf(dentist.name)}
-              </span>
-            </>
+            <span
+              aria-hidden="true"
+              className="relative select-none text-2xl font-extrabold tracking-tight text-white sm:text-5xl"
+            >
+              {initialsOf(dentist.name)}
+            </span>
           )}
         </div>
 

@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { CalendarCheck, ShieldCheck } from "lucide-react";
 
 export default function Hero() {
@@ -20,20 +19,6 @@ export default function Hero() {
 
       {/* Dark overlay for text readability (plain CSS fallback included) */}
       <div className="hero-scrim absolute inset-0" />
-
-      {/* Animated gradient shapes (over the image, under the text) */}
-      <motion.div
-        aria-hidden="true"
-        animate={{ x: [0, 20, 0], y: [0, 30, 0] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full bg-brand-purple-500/40 blur-3xl sm:size-72 md:size-96"
-      />
-      <motion.div
-        aria-hidden="true"
-        animate={{ x: [0, -25, 0], y: [0, -20, 0] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -left-24 top-1/3 size-56 rounded-full bg-brand-purple-400/25 blur-3xl sm:size-64 md:size-80"
-      />
 
       {/* Content */}
       <div className="relative mx-auto flex min-h-[540px] max-w-6xl flex-col items-center justify-center gap-5 px-4 py-14 text-center sm:min-h-[600px] sm:gap-7 sm:py-16 md:min-h-[640px] md:gap-8">
