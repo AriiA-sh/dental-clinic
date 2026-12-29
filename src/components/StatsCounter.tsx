@@ -17,8 +17,11 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
   useEffect(() => {
     if (!isInView) return;
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     const controls = animate(0, value, {
-      duration: 1.8,
+      duration: prefersReduced ? 0 : 1.8,
       ease: "easeOut",
       onUpdate: (v) => setDisplay(Math.floor(v)),
     });
@@ -26,10 +29,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   }, [isInView, value]);
 
   return (
-    <span
-      ref={ref}
-      className="text-3xl font-bold tabular-nums text-white sm:text-4xl md:text-5xl"
-    >
+    <span ref={ref} className="stat-number">
       {display.toLocaleString("en-US")}
       {suffix}
     </span>
@@ -38,14 +38,12 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
 export default function StatsCounter() {
   return (
-    <section className="bg-brand-navy-900">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-12 text-center sm:gap-8 sm:py-16 md:grid-cols-4">
+    <section className="stats-band">
+      <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-2 gap-3 px-4 py-12 sm:gap-5 sm:py-16 md:grid-cols-4 lg:gap-6">
         {stats.map((stat) => (
-          <div key={stat.label} className="flex flex-col items-center gap-2">
+          <div key={stat.label} className="stat-tile">
             <Counter value={stat.value} suffix={stat.suffix} />
-            <span className="text-xs leading-5 text-white/70 sm:text-sm">
-              {stat.label}
-            </span>
+            <span className="stat-label">{stat.label}</span>
           </div>
         ))}
       </div>

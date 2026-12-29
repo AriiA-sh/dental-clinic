@@ -81,6 +81,147 @@ button:focus-visible {
   text-shadow: 0 1px 2px rgba(11, 19, 48, 0.35), 0 8px 24px rgba(11, 19, 48, 0.28);
 }
 
+/* Stats band: layered aurora glow + fine grid, plain CSS so every browser
+   renders it (no oklch / filter blur dependencies). */
+.stats-band {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #0a1130;
+  background-image:
+    radial-gradient(60rem 30rem at 8% -18%, rgba(124, 58, 237, 0.6) 0%, rgba(124, 58, 237, 0) 62%),
+    radial-gradient(48rem 26rem at 98% 0%, rgba(59, 130, 246, 0.34) 0%, rgba(59, 130, 246, 0) 64%),
+    radial-gradient(52rem 28rem at 74% 120%, rgba(168, 85, 247, 0.42) 0%, rgba(168, 85, 247, 0) 60%),
+    linear-gradient(135deg, #080e2a 0%, #101a45 52%, #16123f 100%);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.stats-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 42px 42px;
+  -webkit-mask-image: radial-gradient(80% 90% at 50% 45%, #000 20%, transparent 80%);
+  mask-image: radial-gradient(80% 90% at 50% 45%, #000 20%, transparent 80%);
+}
+
+.stats-band::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(167, 139, 250, 0.75) 25%,
+    rgba(96, 165, 250, 0.75) 52%,
+    rgba(167, 139, 250, 0.6) 78%,
+    transparent
+  );
+}
+
+.stat-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 1.15rem 0.75rem 1.05rem;
+  border-radius: 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.045);
+  background-image: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 18px 36px -24px rgba(2, 6, 23, 0.8);
+  text-align: center;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.stat-tile::before {
+  content: "";
+  display: block;
+  width: 1.6rem;
+  height: 3px;
+  margin-bottom: 0.15rem;
+  border-radius: 999px;
+  background-color: #a78bfa;
+  background-image: linear-gradient(90deg, #a78bfa, #60a5fa);
+}
+
+.stat-tile:nth-child(2)::before {
+  background-image: linear-gradient(90deg, #c4b5fd, #818cf8);
+}
+.stat-tile:nth-child(3)::before {
+  background-image: linear-gradient(90deg, #7dd3fc, #60a5fa);
+}
+.stat-tile:nth-child(4)::before {
+  background-image: linear-gradient(90deg, #f0abfc, #a78bfa);
+}
+
+@media (hover: hover) {
+  .stat-tile:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+}
+
+.stat-number {
+  color: #ffffff;
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 18px rgba(124, 58, 237, 0.4);
+}
+
+.stat-label {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 640px) {
+  .stat-tile {
+    padding: 1.5rem 1rem 1.35rem;
+    border-radius: 1.25rem;
+  }
+  .stat-number {
+    font-size: 2.25rem;
+  }
+  .stat-label {
+    font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .stat-tile {
+    padding: 1.7rem 1rem 1.5rem;
+  }
+  .stat-number {
+    font-size: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-tile {
+    transition: none;
+  }
+  .stat-tile:hover {
+    transform: none;
+  }
+}
+
 .site-footer-bottom {
   padding-bottom: calc(1rem + env(safe-area-inset-bottom));
 }
