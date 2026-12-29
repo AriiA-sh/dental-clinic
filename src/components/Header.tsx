@@ -8,9 +8,9 @@ import {
   ChevronRight,
   Menu,
   Phone,
-  Smile,
   X,
 } from "lucide-react";
+import BrandMark from "@/components/BrandMark";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -64,9 +64,10 @@ export default function Header() {
             className="flex min-w-0 items-center gap-2.5"
             aria-label="Bright Smile Dental Clinic home"
           >
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-purple-600 to-brand-navy-800 text-white shadow-md shadow-brand-purple-600/20 sm:size-10">
-              <Smile size={20} />
-            </span>
+            <BrandMark
+              className="size-9 rounded-xl sm:size-10"
+              iconClassName="size-5 sm:size-[22px]"
+            />
             <span className="flex flex-col leading-none">
               <span className="text-[15px] font-extrabold tracking-tight text-brand-navy-900 sm:text-[17px]">
                 Bright Smile

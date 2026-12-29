@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Phone, MapPin, MessageCircle, Smile } from "lucide-react";
+import { Phone, MapPin, MessageCircle } from "lucide-react";
+import BrandMark from "@/components/BrandMark";
 
 const quickLinks = [
   { href: "/services", label: "Services" },
@@ -15,9 +16,11 @@ export default function Footer() {
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-10 text-start sm:grid-cols-2 sm:gap-10 sm:py-12 md:grid-cols-[1.3fr_1fr_1fr] md:py-14">
         <div className="sm:col-span-2 md:col-span-1">
           <h3 className="mb-4 flex items-center gap-2.5 text-lg font-bold">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-brand-purple-600 text-white">
-              <Smile size={18} />
-            </span>
+            <BrandMark
+              tone="light"
+              className="size-8 rounded-lg"
+              iconClassName="size-[18px]"
+            />
             Bright Smile Dental Clinic
           </h3>
           <p className="max-w-xs text-sm leading-7 text-white/70 sm:leading-8">
